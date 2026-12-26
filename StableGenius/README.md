@@ -17,7 +17,7 @@ It's a parody of superlative-heavy bragging. No real person's name, photo or log
 
 | Part | Port | Launch entry (`C:\Projects\AI\.claude\launch.json`) | Manual |
 |---|---|---|---|
-| API (.NET 10, Regira Entities, SQLite) | 5711 | `genius-api` | `dotnet run --project GeniusTest.Api --launch-profile http` |
+| API (.NET 11, Regira Entities, SQLite) | 5711 | `genius-api` | `dotnet run --project GeniusTest.Api --launch-profile http` |
 | SPA (Vue 3, @regira/modules) | 5712 | `genius-web` | `npm --prefix GeniusTest.Web run dev` |
 
 - Play: http://localhost:5712/

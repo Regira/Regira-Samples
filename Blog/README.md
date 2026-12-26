@@ -1,6 +1,6 @@
 # The Margin - a Regira blog
 
-A full-stack blog: a .NET 10 API (Regira Entities) that manages and publishes blog posts, and a Vue 3 SPA
+A full-stack blog: a .NET 11 API (Regira Entities) that manages and publishes blog posts, and a Vue 3 SPA
 (`@regira/modules`) with an editorial reader site plus a management "Studio".
 
 | Part | Folder | URL |

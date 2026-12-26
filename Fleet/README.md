@@ -7,7 +7,7 @@ interventions. A dashboard layout with KPI tiles, charts, status badges and serv
 
 | Part | Tech | URL |
 |---|---|---|
-| Back-end `Fleet.Api` | .NET 10, ASP.NET Core controllers, Regira Entities 6.7 (EF Core 10 + SQLite, Mapster), Serilog, OpenAPI + Scalar, Bogus | http://localhost:5831 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
+| Back-end `Fleet.Api` | .NET 11, ASP.NET Core controllers, Regira Entities 6.7 (EF Core 11 + SQLite, Mapster), Serilog, OpenAPI + Scalar, Bogus | http://localhost:5831 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
 | Front-end `Fleet.Web` | Vue 3 + TypeScript + Vite 8, Pinia, vue-router 5, Bootstrap 5, `@regira/modules` 6.7 (full reference scaffold, no auth) | http://localhost:5832 (strictPort, proxies `/api` to 5831) |
 
 ## Run it

@@ -1,6 +1,6 @@
 # HelpDesk - support center
 
-A support-ticket application: a .NET 10 **Regira Entities** API with JWT sign-in, and a Vue 3 SPA built on
+A support-ticket application: a .NET 11 **Regira Entities** API with JWT sign-in, and a Vue 3 SPA built on
 **@regira/modules**. It has a support-center layout: a sidebar with work queues, a KPI dashboard, a
 drag-and-drop **Kanban board**, and **conversation-style comment threads**.
 

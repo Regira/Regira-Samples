@@ -6,7 +6,7 @@ back-office for locations, speakers, event categories and participant registrati
 
 | Part | Path | Stack | URL |
 |---|---|---|---|
-| Back-end API | `EventPlanner.Api/` | .NET 10, ASP.NET Core, EF Core 10 + SQLite, Regira Entities 6.7, ASP.NET Identity + Regira JWT auth, Serilog, OpenAPI + Scalar | http://localhost:5821 (Scalar UI: `/scalar`) |
+| Back-end API | `EventPlanner.Api/` | .NET 11, ASP.NET Core, EF Core 11 + SQLite, Regira Entities 6.7, ASP.NET Identity + Regira JWT auth, Serilog, OpenAPI + Scalar | http://localhost:5821 (Scalar UI: `/scalar`) |
 | Front-end SPA | `EventPlanner.Web/` | Vue 3 + TypeScript + Vite 8, Pinia, `@regira/modules` 6.7 (full scaffold), Bootstrap 5 + Bootstrap Icons | http://localhost:5822 |
 
 ## Running it

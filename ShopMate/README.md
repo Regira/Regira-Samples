@@ -1,6 +1,6 @@
 # ShopMate
 
-A mobile-first shopping-list app: a .NET 10 **Regira Entities** API plus a Vue 3 **@regira/modules** SPA.
+A mobile-first shopping-list app: a .NET 11 **Regira Entities** API plus a Vue 3 **@regira/modules** SPA.
 
 - A **shopper** manages several **shopping lists**.
 - A list holds **articles** that are **sortable** (drag the grip) and can be **activated / deactivated**

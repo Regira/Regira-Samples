@@ -6,7 +6,7 @@ Some rooms are booked instantly, others need a facility manager's approval.
 
 | Part | Folder | Stack | URL |
 |------|--------|-------|-----|
-| Back-end API | `RoomPlanner.Api/` | .NET 10, ASP.NET Core, EF Core 10 + SQLite, Regira Entities 6.7 (Mapster), Serilog, OpenAPI + Scalar | http://localhost:5861 (Scalar: `/scalar`, OpenAPI: `/openapi/v1.json`) |
+| Back-end API | `RoomPlanner.Api/` | .NET 11, ASP.NET Core, EF Core 11 + SQLite, Regira Entities 6.7 (Mapster), Serilog, OpenAPI + Scalar | http://localhost:5861 (Scalar: `/scalar`, OpenAPI: `/openapi/v1.json`) |
 | Front-end SPA | `RoomPlanner.Web/` | Vue 3.5, TypeScript 6, Vite 8, Pinia, vue-router 5, Bootstrap 5, `@regira/modules` 6.7 (full reference scaffold, no-auth) | http://localhost:5862 |
 
 ## Running

@@ -1,7 +1,7 @@
 # Regira — Sample Applications
 
 Ten self-contained, full-stack sample applications built on the [Regira](https://regira.com) framework:
-an **ASP.NET Core 10 API** on [Regira Entities](https://regira.com/entities) plus a **Vue 3 SPA** on
+an **ASP.NET Core 11 API** on [Regira Entities](https://regira.com/entities) plus a **Vue 3 SPA** on
 [`@regira/modules`](https://www.npmjs.com/package/@regira/modules) — each a complete app with a real
 domain, seeded data (~500 rows of the primary entity in most) and a UI you can click through.
 
@@ -77,7 +77,7 @@ Pick the one closest to the pattern you need:
 
 | Layer | Technology |
 |---|---|
-| API | .NET 10 / ASP.NET Core, [`Regira.Entities.Web`](https://www.nuget.org/packages/Regira.Entities.Web) 6.7.2 |
+| API | .NET 11 / ASP.NET Core, [`Regira.Entities.Web`](https://www.nuget.org/packages/Regira.Entities.Web) 6.7.2 |
 | ORM | [Entity Framework Core](https://www.nuget.org/packages/microsoft.entityframeworkcore/) 10 (SQLite) |
 | DTO mapping | [Mapster](https://www.nuget.org/packages/Mapster/) via `Regira.Entities.Mapping.Mapster` |
 | API docs | OpenAPI + [Scalar](https://www.nuget.org/packages/Scalar.AspNetCore) (`/scalar`) |

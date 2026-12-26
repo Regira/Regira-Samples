@@ -7,7 +7,7 @@ warranties, maintenance records and file attachments. Administrators manage the 
 
 | Part | Tech | URL |
 |---|---|---|
-| `AssetHub.Api` | .NET 10 Web API, Regira Entities 6.7, EF Core 10 + SQLite, ASP.NET Identity + JWT, Serilog, OpenAPI + Scalar | http://localhost:5801 (`/scalar`, `/openapi/v1.json`) |
+| `AssetHub.Api` | .NET 11 Web API, Regira Entities 6.7, EF Core 11 + SQLite, ASP.NET Identity + JWT, Serilog, OpenAPI + Scalar | http://localhost:5801 (`/scalar`, `/openapi/v1.json`) |
 | `AssetHub.Web` | Vue 3 + Vite 8 + TypeScript 6, `@regira/modules` 6.7 (full scaffold), Bootstrap 5 | http://localhost:5802 (strict port, proxies `/api` to 5801) |
 
 ## Running it

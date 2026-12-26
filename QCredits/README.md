@@ -7,7 +7,7 @@ carry-over between years and separately funded group trainings, with a clean HR-
 
 | Part | Tech | URL |
 |---|---|---|
-| Back-end API (`QCredits.Api`) | .NET 10, ASP.NET Core, Regira Entities 6.7, EF Core + SQLite, ASP.NET Identity + Regira JWT | http://localhost:5851 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
+| Back-end API (`QCredits.Api`) | .NET 11, ASP.NET Core, Regira Entities 6.7, EF Core + SQLite, ASP.NET Identity + Regira JWT | http://localhost:5851 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
 | Front-end SPA (`qcredits-spa`) | Vue 3 + TypeScript + Vite 8, `@regira/modules` 6.7 (full reference scaffold), Bootstrap 5 | http://localhost:5852 |
 
 ## Business rules

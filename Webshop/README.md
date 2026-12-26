@@ -1,6 +1,6 @@
 # Nordlys Store - Webshop
 
-A full-stack webshop built on the **Regira** framework: a .NET 10 Entities API and a Vue 3 SPA that contains
+A full-stack webshop built on the **Regira** framework: a .NET 11 Entities API and a Vue 3 SPA that contains
 both a polished **storefront** (catalog, filters, product pages, cart, checkout) and a **back office**
 (orders, products, categories, brands and promotional banners).
 
