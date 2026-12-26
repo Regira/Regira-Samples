@@ -10,7 +10,6 @@ const config: IConfig = {
     id: Entity.name,
     key: "Asset",
     isComplex: true,
-    //                  fields, no relations/tabs — that is fine to edit in a modal (FormModalButton). See entities.card → page vs modal.
     canWrite: () => useAccess().canWrite("Asset"), // false hides New/Edit/Delete for the signed-in user
 
     routePrefix: "assets",
@@ -24,8 +23,8 @@ const config: IConfig = {
 
     defaultPageSize: 25,
 
-    api, // every *Url below defaults to `api` when omitted; keep only the ones you override
-    searchUrl: api + "/search", // counted search endpoint — the overview pages through it (every controller exposes /search)
+    api, // searchUrl defaults to api + "/search", every other *Url to `api`; keep only the ones you override
+    searchUrl: api + "/search", // counted search endpoint (the default, spelled out) — the overview pages through it (every controller exposes /search)
 }
 
 export default config
