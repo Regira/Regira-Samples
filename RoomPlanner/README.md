@@ -6,8 +6,8 @@ Some rooms are booked instantly, others need a facility manager's approval.
 
 | Part | Folder | Stack | URL |
 |------|--------|-------|-----|
-| Back-end API | `RoomPlanner.Api/` | .NET 10, ASP.NET Core, EF Core 10 + SQLite, Regira Entities 6.4 (Mapster), Serilog, OpenAPI + Scalar | http://localhost:5861 (Scalar: `/scalar`, OpenAPI: `/openapi/v1.json`) |
-| Front-end SPA | `RoomPlanner.Web/` | Vue 3.5, TypeScript 6, Vite 8, Pinia, vue-router 5, Bootstrap 5, `@regira/modules` 6.4 (full reference scaffold, no-auth) | http://localhost:5862 |
+| Back-end API | `RoomPlanner.Api/` | .NET 10, ASP.NET Core, EF Core 10 + SQLite, Regira Entities 6.7 (Mapster), Serilog, OpenAPI + Scalar | http://localhost:5861 (Scalar: `/scalar`, OpenAPI: `/openapi/v1.json`) |
+| Front-end SPA | `RoomPlanner.Web/` | Vue 3.5, TypeScript 6, Vite 8, Pinia, vue-router 5, Bootstrap 5, `@regira/modules` 6.7 (full reference scaffold, no-auth) | http://localhost:5862 |
 
 ## Running
 
@@ -39,7 +39,7 @@ HTTPS redirection is skipped in Development so the proxy can talk plain HTTP.
 | `Room` | complex `For<Room, RoomSearchObject, RoomSortBy, RoomIncludes>()` | capacity, `RequiresApproval`, `IsActive`, colour; owned `RoomEquipment` join rows (equipment + quantity) |
 | `Reservation` (primary, ~500 seeded) | complex `For<Reservation, ReservationSearchObject, ReservationSortBy, ReservationIncludes>()` | organizer, UTC start/end, owned `ReservationRoom` rows (per-room approval) and owned `ReservationAttendee` rows (response, optional) |
 
-Budget: **4 simple / 2 complex → free tier** (confirmed by the startup log line). The three join/child tables are
+Entity registrations: **4 simple / 2 complex** (confirmed by the startup log line). The three join/child tables are
 owned collections synced by `e.Related(...)` - no registration, no controller.
 
 ### Filtering rooms
@@ -120,7 +120,7 @@ RoomPlanner.Api/
   Controllers/            EntityControllers.cs (6 entity controllers), ReservationWorkflowController.cs
   Data/                   AppDbContext.cs, Seeding/DataSeeder.cs
   Entities/<Plural>/      entity, DTOs, search object / sort / includes, query builder, prepper, service configuration
-  Extensions/             AddEntityServices (UseEntities + budget tally)
+  Extensions/             AddEntityServices (UseEntities + entity registrations)
   Infrastructure/         HostingExtensions (Serilog, JSON, CORS, OpenAPI/Scalar, DB init)
   Services/               WorkflowContext (trusted-writer flag)
 RoomPlanner.Web/
@@ -135,7 +135,7 @@ RoomPlanner.Web/
 
 * `dotnet build` - succeeded, 0 warnings, 0 errors; `dotnet list package --vulnerable --include-transitive` - none.
 * `npm run build` (`vue-tsc -b && vite build`) - succeeded.
-* Runtime-verified: startup (no DI/validation warnings left, free tier), CRUD + save-twice for rooms (owned equipment)
+* Runtime-verified: startup (no DI/validation warnings left), CRUD + save-twice for rooms (owned equipment)
   and reservations (owned rooms + attendees), PATCH keeps server-owned fields, conflict/capacity 400s, approve/reject/
   cancel, 409 on deleting a referenced room, all views in the browser incl. a 375 px viewport.
 

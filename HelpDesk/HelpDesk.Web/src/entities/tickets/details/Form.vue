@@ -61,7 +61,7 @@
                                     </div>
                                     <div class="mb-3">
                                         <FormLabel :label="$t('categories')" />
-                                        <TicketCategoryOverview v-model="item.categories" />
+                                        <TicketCategoryOverview v-model="item.categories" :readonly="readonly" />
                                     </div>
                                     <div class="mb-2" v-if="isStaff || !item.id">
                                         <FormLabel :label="$t('priority')" />

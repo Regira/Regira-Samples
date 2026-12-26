@@ -7,7 +7,7 @@ namespace Blog.Api.Entities.Tags;
 
 public static class TagServiceConfiguration
 {
-    // simple registration (1 simple slot)
+    // simple registration
     public static EntityServiceCollection<BlogDbContext> AddTags(this IEntityServiceCollection<BlogDbContext> services)
         => services.For<Tag, int, TagSearchObject>(e =>
         {

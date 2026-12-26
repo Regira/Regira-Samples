@@ -24,6 +24,7 @@
             <ConfirmButton
                 v-if="!readonly"
                 icon="delete"
+                :aria-label="$t('delete')"
                 :modal-type="ModalType.danger"
                 :modal-title="$t('delete')"
                 :modal-labels="{ cancel: $t('cancel'), submit: $t('delete') }"

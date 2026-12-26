@@ -56,7 +56,7 @@ watch(
         </div>
 
         <Teleport to="#loginModal">
-            <LoginModal v-if="showLogin && !showForgot" :title="$t('signIn')">
+            <LoginModal v-if="showLogin && !showForgot" :title="$t('signIn')" :show-close="!authStore.isRequired">
                 <p class="text-muted small mb-3">{{ $t("signInIntro") }}</p>
                 <LoginForm @forgot-password="handleForgotPassword" />
             </LoginModal>

@@ -7,8 +7,8 @@ carry-over between years and separately funded group trainings, with a clean HR-
 
 | Part | Tech | URL |
 |---|---|---|
-| Back-end API (`QCredits.Api`) | .NET 10, ASP.NET Core, Regira Entities 6.4, EF Core + SQLite, ASP.NET Identity + Regira JWT | http://localhost:5851 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
-| Front-end SPA (`qcredits-spa`) | Vue 3 + TypeScript + Vite 8, `@regira/modules` 6.4 (full reference scaffold), Bootstrap 5 | http://localhost:5852 |
+| Back-end API (`QCredits.Api`) | .NET 10, ASP.NET Core, Regira Entities 6.7, EF Core + SQLite, ASP.NET Identity + Regira JWT | http://localhost:5851 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
+| Front-end SPA (`qcredits-spa`) | Vue 3 + TypeScript + Vite 8, `@regira/modules` 6.7 (full reference scaffold), Bootstrap 5 | http://localhost:5852 |
 
 ## Business rules
 
@@ -85,7 +85,7 @@ The SPA calls the API origin directly (`public/config.json -> api`), the API all
 
 ## Data model
 
-Free-tier budget of Regira Entities: **4/5 simple + 2/2 complex** registrations.
+Regira Entities registrations: **4 simple + 2 complex**.
 
 | Entity | Kind | Notes |
 |---|---|---|
@@ -119,7 +119,7 @@ with participants.
 
 - `dotnet build`: succeeded, 0 warnings, 0 errors.
 - `npm run build` (vue-tsc -b + vite build): succeeded.
-- Startup: `Regira.Entities: 4 simple / 2 complex registered -> tier = free`, no startup warnings.
+- Startup: `Regira.Entities: 4 simple / 2 complex registered`, no startup warnings.
 - Verified end to end (API + browser): role scoping, create -> update -> update, PATCH round trip, submit, approve,
   reject validation, draft lock, participants save twice, no horizontal overflow at 375 px.
 

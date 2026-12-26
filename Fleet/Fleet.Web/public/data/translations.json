@@ -439,5 +439,26 @@
     },
     "year": {
         "en": "Year"
+    },
+    "advancedSearch": {
+        "en": "Advanced search"
+    },
+    "clear": {
+        "en": "Clear"
+    },
+    "edit": {
+        "en": "Edit"
+    },
+    "filter": {
+        "en": "Filter"
+    },
+    "remove": {
+        "en": "Remove"
+    },
+    "searchIn": {
+        "en": "Search {title}"
+    },
+    "select": {
+        "en": "Select"
     }
 }

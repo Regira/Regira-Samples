@@ -1,7 +1,7 @@
 <!-- Picks the sessions of ONE event for a registration (owned RegistrationSession join rows).
      A bounded checklist instead of InputSelectorInline chips: the choice is always among the few sessions of the
      selected event, and each option needs its time/room/seats shown. Unticking a persisted row marks it `_deleted`
-     (re-ticking restores it); the service's prepareItem drops marked rows so Related() deletes them by omission. -->
+     (re-ticking restores it); EntityServiceBase drops marked rows so Related() deletes them by omission. -->
 <template>
     <LoadingContainer :is-loading="isLoading">
         <p v-if="!eventId" class="italic-muted mb-0">{{ $t("event") }}...</p>

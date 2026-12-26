@@ -6,7 +6,7 @@ namespace ShopMate.Api.Entities.Shoppers;
 
 public static class ShopperServiceConfiguration
 {
-    // simple registration (1 simple slot)
+    // simple registration
     public static EntityServiceCollection<ShopMateDbContext> AddShoppers(this IEntityServiceCollection<ShopMateDbContext> services)
         => services.For<Shopper>(e =>
         {

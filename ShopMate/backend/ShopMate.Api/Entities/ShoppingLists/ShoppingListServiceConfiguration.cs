@@ -8,7 +8,7 @@ namespace ShopMate.Api.Entities.ShoppingLists;
 
 public static class ShoppingListServiceConfiguration
 {
-    // simple registration with a search object (1 simple slot)
+    // simple registration with a search object
     public static EntityServiceCollection<ShopMateDbContext> AddShoppingLists(this IEntityServiceCollection<ShopMateDbContext> services)
         => services.For<ShoppingList, int, ShoppingListSearchObject>(e =>
         {

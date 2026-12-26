@@ -1,5 +1,5 @@
 <!-- Owned m2m editor for Reservation.Rooms — each join row is a chip selecting one Room, tinted by its approval state.
-     Removing a persisted chip marks `_deleted` (click again to restore); the parent's EntityService.prepareItem drops
+     Removing a persisted chip marks `_deleted` (click again to restore); the library's EntityServiceBase drops
      flagged rows so `Related()` deletes them by omission. -->
 <script setup lang="ts">
 import { InputSelectorInline } from "@regira/modules/vue/entities"

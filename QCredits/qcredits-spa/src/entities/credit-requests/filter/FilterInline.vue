@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-auto">
             <div class="input-group">
-                <IconButton icon="clear" class="btn-outline-secondary" @click="handleReset" />
+                <IconButton icon="clear" class="btn-outline-secondary" :aria-label="$t('clear')" @click="handleReset" />
                 <input v-model.lazy.trim="searchObject.q" class="form-control" :placeholder="$t('keywords')" @change="handleUpdate" />
                 <select v-model="searchObject.status" class="form-select qc-status-select" @change="handleUpdate">
                     <option :value="undefined">{{ $t("allStatuses") }}</option>

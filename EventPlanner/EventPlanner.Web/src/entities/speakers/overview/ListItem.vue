@@ -18,6 +18,7 @@
         <div v-if="!readonly" class="ep-card-actions">
             <ConfirmButton
                 icon="delete"
+                :aria-label="$t('delete')"
                 :modal-type="ModalType.danger"
                 :modal-title="$t('delete')"
                 :modal-labels="{ cancel: $t('cancel'), submit: $t('delete') }"

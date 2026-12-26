@@ -52,14 +52,14 @@ The JWT signing secret for Development is in the same file. For any other enviro
 ### Back-end (`HelpDesk.Api`)
 
 - **Template**: `BasicApi`, plus the JWT registrations from `SelfHostingApiWithAuth` (Identity users in the same SQLite database, roles `Admin`/`Agent`/`Customer` issued as a `role` claim, refresh tokens). Also Serilog, OpenAPI with Scalar, and the central route prefix `api`.
-- **Entity budget (free tier, 5 simple + 2 complex, fits exactly)**:
+- **Entity registrations (5 simple + 2 complex)**:
 
   | Entity | Registration |
   |---|---|
   | SupportTeam, Priority, Status | simple |
   | Category | simple (`For<Category, int, CategorySearchObject>`) |
   | TicketAttachment | simple (the `HasAttachments` join) |
-  | Person | complex: customers **and** employees in one role-discriminated type (the budget-saving "stakeholder" move) |
+  | Person | complex: customers **and** employees in one role-discriminated type |
   | Ticket | complex: typed `TicketSortBy` + `[Flags] TicketIncludes` (Categories, Comments, Attachments) |
   | TicketCategory | owned m2m join (`e.Related`) |
   | TicketComment | owned child with a single writer, the comment action |
@@ -102,7 +102,7 @@ The JWT signing secret for Development is in the same file. For any other enviro
 
 ## Build status
 
-- `dotnet build`: succeeds with 0 warnings. Startup logs `5 simple / 2 complex registered -> tier = free` and no validation warnings.
+- `dotnet build`: succeeds with 0 warnings. Startup logs `5 simple / 2 complex registered` and no validation warnings.
 - `npm run build` (`vue-tsc -b && vite build`): succeeds.
 - Verified at runtime:
   - Through the API: create, update twice, PATCH and re-read; customer row scoping (404 on foreign tickets, 403 on deletes, admin writes and the dashboard); internal notes hidden; attachment upload scope; attachment download.

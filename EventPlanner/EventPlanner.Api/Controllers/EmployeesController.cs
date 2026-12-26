@@ -2,13 +2,15 @@ using EventPlanner.Api.Data;
 using EventPlanner.Api.Entities.Users;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Regira.Entities.EFcore.Extensions;
+using Regira.Entities.Keywords.Abstractions;
 using Regira.Security.Authentication.Jwt.Extensions;
 
 namespace EventPlanner.Api.Controllers;
 
 /// <summary>Read-only employee directory (Identity users) — used to pick a participant and to show the signed-in profile.</summary>
 [ApiController, Route("employees")]
-public class EmployeesController(EventPlannerDbContext dbContext) : ControllerBase
+public class EmployeesController(EventPlannerDbContext dbContext, IQKeywordHelper qHelper) : ControllerBase
 {
     [HttpGet("me")]
     public async Task<ActionResult<EmployeeDto>> Me(CancellationToken token)
@@ -57,14 +59,7 @@ public class EmployeesController(EventPlannerDbContext dbContext) : ControllerBa
         if (ids.Length > 0) query = query.Where(u => ids.Contains(u.Id));
         if (so.Exclude is { Length: > 0 }) query = query.Where(u => !so.Exclude.Contains(u.Id));
         if (so.Department is { Length: > 0 }) query = query.Where(u => so.Department.Contains(u.Department!));
-        // the SPA's autocomplete sends wildcard terms (*ann* *smith*): every term must match a name, email or department
-        foreach (var term in (so.Q ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(t => t.Trim('*')).Where(t => t.Length > 0))
-        {
-            var pattern = $"%{term}%";
-            query = query.Where(u => EF.Functions.Like(u.FirstName!, pattern) || EF.Functions.Like(u.LastName!, pattern)
-                                     || EF.Functions.Like(u.Email!, pattern) || EF.Functions.Like(u.Department!, pattern));
-        }
-        return query;
+        return query.FilterQ(qHelper.Parse(so.Q), u => u.FirstName, u => u.LastName, u => u.Email, u => u.Department);
     }
 
     private static IQueryable<EmployeeDto> Page(IQueryable<AppUser> query, EmployeeSearch so)

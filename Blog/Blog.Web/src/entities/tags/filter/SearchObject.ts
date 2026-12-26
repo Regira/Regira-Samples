@@ -5,10 +5,10 @@ export class EntitySearchObject extends SearchObjectBase {
     slug?: string
     hasPublishedPosts?: boolean
     // barId?: number                     // an FK filter bound to an <InputSelector> must be a SCALAR — the
-    //                                    // control speaks one id (`idValue?: number | string`), so widening it
+    //                                    // control speaks one id (`idValue?: number | string | null`), so widening it
     //                                    // to an array is 9 TS2322s in FilterAdv.vue
     // tagId?: number | Array<number>     // arrays serialize as repeated query keys — for filters you populate
-    //                                    // from code or a multi-select, not from an InputSelector. The API
+    //                                    // from code or bind to an <InputSelector multiple> (`idsValue`). The API
     //                                    // accepts both (its ICollection<TKey> binds one value or many), so
     //                                    // widening later is a UI-only change
 

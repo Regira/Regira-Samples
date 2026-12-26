@@ -69,16 +69,16 @@ public static class HostingExtensions
         return services;
     }
 
-    // Free-tier budget (5 simple + 2 complex):
-    // | Entity              | Classification                         | Tally        |
-    // | Location            | simple (int, LocationSearchObject)     | 1/5 simple   |
-    // | Speaker             | simple (int, SpeakerSearchObject)      | 2/5 simple   |
-    // | EventCategory       | simple                                 | 3/5 simple   |
-    // | Event               | complex (EventSortBy/EventIncludes)    | 1/2 complex  |
-    // | Session             | owned by Event via Related() — no slot | -            |
-    // | SessionSpeaker      | owned by Session (nested Related())    | -            |
-    // | Registration        | complex                                | 2/2 complex  |
-    // | RegistrationSession | owned by Registration via Related()    | -            |
+    // Entity registrations:
+    // | Entity              | Classification                         |
+    // | Location            | simple (int, LocationSearchObject)     |
+    // | Speaker             | simple (int, SpeakerSearchObject)      |
+    // | EventCategory       | simple                                 |
+    // | Event               | complex (EventSortBy/EventIncludes)    |
+    // | Session             | owned by Event via Related()           |
+    // | SessionSpeaker      | owned by Session (nested Related())    |
+    // | Registration        | complex                                |
+    // | RegistrationSession | owned by Registration via Related()    |
     // Employees are ASP.NET Identity users (AppUser), not Regira entities.
     public static IServiceCollection AddEntityServices(this IServiceCollection services)
     {

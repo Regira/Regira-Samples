@@ -180,6 +180,7 @@ public static class HelpDeskSeeder
         var priorityPlan = new[] { 0.25f, 0.45f, 0.22f, 0.08f };   // Low, Normal, High, Critical
 
         var tickets = new List<Ticket>();
+        var conversations = new Dictionary<Ticket, List<TicketComment>>();
         for (var i = 0; i < TicketCount; i++)
         {
             var category = f.PickRandom(weightedCategories);
@@ -230,7 +231,7 @@ public static class HelpDeskSeeder
                     ticket.Categories.Add(new TicketCategory { CategoryId = categoryIds[second.Title] });
             }
 
-            BuildConversation(f, ticket, statusTitle, assignee?.Id ?? f.PickRandom(team).Id, team, created, closedAt ?? now);
+            conversations[ticket] = BuildConversation(f, ticket, statusTitle, assignee?.Id ?? f.PickRandom(team).Id, team, created, closedAt ?? now);
             tickets.Add(ticket);
         }
 
@@ -242,6 +243,15 @@ public static class HelpDeskSeeder
         foreach (var ticket in ordered) await ticketService.Add(ticket);
         await ticketService.SaveChanges();
         services.GetRequiredService<TicketCodeGenerator>().Reset();
+
+        // the ticket service saves no comments (their one writer is TicketCommentsController), so the threads are a direct write here
+        foreach (var (ticket, comments) in conversations)
+        {
+            foreach (var comment in comments) comment.TicketId = ticket.Id;
+            db.TicketComments.AddRange(comments);
+        }
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
 
         // --- attachments (through the link service: writes the files, fills Path/Length) -------------------
         var ticketIds = await db.Tickets.AsNoTracking().Select(t => t.Id).ToListAsync();
@@ -267,7 +277,7 @@ public static class HelpDeskSeeder
             teamIds.Count, categoryIds.Count, people.Count, links.Count, tickets.Count, attachmentCount);
     }
 
-    private static void BuildConversation(Faker f, Ticket ticket, string status, int agentId, List<Person> team, DateTime start, DateTime end)
+    private static List<TicketComment> BuildConversation(Faker f, Ticket ticket, string status, int agentId, List<Person> team, DateTime start, DateTime end)
     {
         var comments = new List<TicketComment>();
         var span = Math.Max((end - start).TotalMinutes, 30);
@@ -306,9 +316,9 @@ public static class HelpDeskSeeder
                 break;
         }
 
-        ticket.Comments = comments;
         ticket.FirstResponseAt = comments.FirstOrDefault(c => c.AuthorId != ticket.CustomerId && !c.IsInternal)?.Created;
         ticket.LastModified = comments.Count > 0 ? Max(comments.Max(c => c.Created), ticket.ClosedAt ?? DateTime.MinValue) : ticket.ClosedAt;
+        return comments;
     }
 
     private static string FileContent(Faker f, string fileName) => fileName switch

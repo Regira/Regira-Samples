@@ -3,7 +3,7 @@ using Regira.Entities.Models.Abstractions;
 
 namespace Blog.Api.Entities.Posts;
 
-// many-to-many join, owned by BlogPost via e.Related() - no own registration, no controller, no budget slot
+// many-to-many join, owned by BlogPost via e.Related() - no own registration, no controller
 public class BlogPostTag : IEntityWithSerial
 {
     public int Id { get; set; }

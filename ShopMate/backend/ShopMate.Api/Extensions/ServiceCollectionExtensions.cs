@@ -10,16 +10,15 @@ namespace ShopMate.Api.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    // Free-tier budget (5 simple + 2 complex):
-    // | Entity          | Classification                           | Running tally |
-    // |-----------------|------------------------------------------|---------------|
-    // | Shopper         | simple                                   | 1/5 simple    |
-    // | ShoppingList    | simple (+ SearchObject)                  | 2/5 simple    |
-    // | Category        | simple (+ SearchObject)                  | 3/5 simple    |
-    // | RelatedCategory | owned join via Category.Related()        | -             |
-    // | Article         | complex (typed SortBy + Includes)        | 1/2 complex   |
-    // | ArticleCategory | owned join via Article.Related()         | -             |
-    // -> 3 simple / 1 complex -> fits free
+    // Entity registrations:
+    // | Entity          | Classification                           |
+    // |-----------------|------------------------------------------|
+    // | Shopper         | simple                                   |
+    // | ShoppingList    | simple (+ SearchObject)                  |
+    // | Category        | simple (+ SearchObject)                  |
+    // | RelatedCategory | owned join via Category.Related()        |
+    // | Article         | complex (typed SortBy + Includes)        |
+    // | ArticleCategory | owned join via Article.Related()         |
     public static IServiceCollection AddEntityServices(this IServiceCollection services)
         => services
             .UseEntities<ShopMateDbContext>(options =>

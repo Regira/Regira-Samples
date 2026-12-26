@@ -13,19 +13,18 @@ namespace RoomPlanner.Api.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    // Free-tier budget (5 simple + 2 complex):
-    // | Entity              | Classification                                   | Tally        |
-    // |---------------------|--------------------------------------------------|--------------|
-    // | Building            | simple  For<Building>()                          | 1/5 simple   |
-    // | Floor               | simple  For<Floor, int, FloorSearchObject>()     | 2/5 simple   |
-    // | Equipment           | simple  For<Equipment>()                         | 3/5 simple   |
-    // | Employee            | simple  For<Employee, int, EmployeeSearchObject> | 4/5 simple   |
-    // | Room                | complex (RoomSortBy / RoomIncludes)              | 1/2 complex  |
-    // | Reservation         | complex (ReservationSortBy / ReservationIncludes)| 2/2 complex  |
-    // | RoomEquipment       | owned join via Room.Related()                    | -            |
-    // | ReservationRoom     | owned join via Reservation.Related()             | -            |
-    // | ReservationAttendee | owned join via Reservation.Related()             | -            |
-    // => 4 simple / 2 complex -> fits the free tier
+    // Entity registrations:
+    // | Entity              | Classification                                   |
+    // |---------------------|--------------------------------------------------|
+    // | Building            | simple  For<Building>()                          |
+    // | Floor               | simple  For<Floor, int, FloorSearchObject>()     |
+    // | Equipment           | simple  For<Equipment>()                         |
+    // | Employee            | simple  For<Employee, int, EmployeeSearchObject> |
+    // | Room                | complex (RoomSortBy / RoomIncludes)              |
+    // | Reservation         | complex (ReservationSortBy / ReservationIncludes)|
+    // | RoomEquipment       | owned join via Room.Related()                    |
+    // | ReservationRoom     | owned join via Reservation.Related()             |
+    // | ReservationAttendee | owned join via Reservation.Related()             |
     public static IServiceCollection AddEntityServices(this IServiceCollection services)
     {
         services.AddScoped<WorkflowContext>();

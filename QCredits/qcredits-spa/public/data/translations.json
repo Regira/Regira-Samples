@@ -607,5 +607,74 @@
     },
     "yesCancel": {
         "en": "Yes, cancel"
+    },
+    "advancedSearch": {
+        "en": "Advanced search"
+    },
+    "changePasswordFailed": {
+        "en": "Unfortunately, changing the password failed."
+    },
+    "clear": {
+        "en": "Clear"
+    },
+    "confirmPassword": {
+        "en": "Confirm password"
+    },
+    "currentPassword": {
+        "en": "Current password"
+    },
+    "edit": {
+        "en": "Edit"
+    },
+    "filter": {
+        "en": "Filter"
+    },
+    "forgotPassword": {
+        "en": "Forgot password?"
+    },
+    "forgotPasswordTitle": {
+        "en": "Forgot password"
+    },
+    "lockedOut": {
+        "en": "Try again in 5 min."
+    },
+    "menu": {
+        "en": "Menu"
+    },
+    "newPassword": {
+        "en": "New password"
+    },
+    "notConfirmed": {
+        "en": "This account is not confirmed yet. Follow the link we mailed you."
+    },
+    "password": {
+        "en": "Password"
+    },
+    "passwordChanged": {
+        "en": "Password changed."
+    },
+    "passwordReset": {
+        "en": "Password reset."
+    },
+    "passwordsDontMatch": {
+        "en": "Passwords don't match."
+    },
+    "remove": {
+        "en": "Remove"
+    },
+    "resetPasswordFailed": {
+        "en": "Unfortunately, resetting the password failed."
+    },
+    "searchIn": {
+        "en": "Search {title}"
+    },
+    "select": {
+        "en": "Select"
+    },
+    "signInFailed": {
+        "en": "Unfortunately, signing in failed."
+    },
+    "signingIn": {
+        "en": "Signing in ..."
     }
 }

@@ -10,6 +10,7 @@ const config: IConfig = {
     key: "Intervention", // TODO: route-name prefix + icon key (conventionally = Entity.name)
     isComplex: true, // create/edit on a Details PAGE (default). Set false ONLY for a very basic entity — a few scalar
     //                  fields, no relations/tabs — that is fine to edit in a modal (FormModalButton). See entities.card → page vs modal.
+    // canWrite: () => useAccess().canWrite("Intervention"), // false hides New/Edit/Delete for the signed-in user — entities.patterns → Permission-gated UI
 
     routePrefix: "interventions", // TODO: URL path segment
     baseQueryParams: { includes: ["Lines"] }, // Lines is the API-gated owned collection (InterventionIncludes) - types are shown on every row // add includes ONLY for a COLLECTION the API gates behind its named [Flags] enum, e.g. { includes: ["Lines"] }; a to-one shown on every row belongs in the API's unconditional e.Includes instead
@@ -24,7 +25,6 @@ const config: IConfig = {
 
     api, // every *Url below defaults to `api` when omitted; keep only the ones you override
     searchUrl: api + "/search", // counted search endpoint — the overview pages through it (every controller exposes /search)
-    saveUrl: api, // resource base — update/remove append /{$id} themselves
 }
 
 export default config

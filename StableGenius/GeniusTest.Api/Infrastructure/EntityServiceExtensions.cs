@@ -9,14 +9,14 @@ namespace GeniusTest.Api.Infrastructure;
 
 public static class EntityServiceExtensions
 {
-    // Free-tier budget (5 simple + 2 complex):
-    // | Entity         | Classification                              | Tally        |
-    // |----------------|---------------------------------------------|--------------|
-    // | Question       | simple (For<Question, int, SearchObject>)   | 1/5 simple   |
-    // | QuestionOption | owned child via e.Related() - no slot       | -            |
-    // | Reaction       | simple (For<Reaction, int, SearchObject>)   | 2/5 simple   |
-    // | Game           | complex (typed sort by score + includes)    | 1/2 complex  |
-    // | GameAnswer     | written by PlayService only - no slot       | -            |
+    // Entity registrations:
+    // | Entity         | Classification                              |
+    // |----------------|---------------------------------------------|
+    // | Question       | simple (For<Question, int, SearchObject>)   |
+    // | QuestionOption | owned child via e.Related()                 |
+    // | Reaction       | simple (For<Reaction, int, SearchObject>)   |
+    // | Game           | complex (typed sort by score + includes)    |
+    // | GameAnswer     | written by PlayService only                 |
     public static IServiceCollection AddEntityServices(this IServiceCollection services)
         => services
             .UseEntities<GeniusDbContext>(options =>

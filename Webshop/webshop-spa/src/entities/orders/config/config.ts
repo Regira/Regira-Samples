@@ -10,6 +10,7 @@ const config: IConfig = {
     key: "Order",
     isComplex: true, // create/edit on a Details PAGE (default). Set false ONLY for a very basic entity — a few scalar
     //                  fields, no relations/tabs — that is fine to edit in a modal (FormModalButton). See entities.card → page vs modal.
+    // canWrite: () => useAccess().canWrite("Order"), // false hides New/Edit/Delete for the signed-in user — entities.patterns → Permission-gated UI
 
     routePrefix: "admin/orders", // TODO: URL path segment
     baseQueryParams: {},
@@ -24,7 +25,6 @@ const config: IConfig = {
 
     api, // every *Url below defaults to `api` when omitted; keep only the ones you override
     searchUrl: api + "/search", // counted search endpoint — the overview pages through it (every controller exposes /search)
-    saveUrl: api, // resource base — update/remove append /{$id} themselves
 }
 
 export default config

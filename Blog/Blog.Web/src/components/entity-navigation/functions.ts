@@ -10,7 +10,8 @@ export function useNavigation() {
     } = useConfig()
 
     const configs = Object.values(app.appContext.config.globalProperties.$configs) as Array<IConfig>
-    const hasAccess = (_config: IConfig) => true // gate by permissions here if needed
+    // gate entries by anything of your own here
+    const hasAccess = (_config: IConfig) => true
 
     const dashboardTree = computed(() => buildNavigationTree(importDashboard({ groups, entities: dashboard, configs, hasAccess })))
     const navbarTree = computed(() => buildNavigationTree(importNavbar({ groups, entities: navbar, configs, hasAccess })))

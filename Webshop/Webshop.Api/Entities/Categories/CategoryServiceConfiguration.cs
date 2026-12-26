@@ -6,7 +6,7 @@ namespace Webshop.Api.Entities.Categories;
 
 public static class CategoryServiceConfiguration
 {
-    // simple registration (1 simple slot): one fixed sort, default SearchObject (id/ids/q/...)
+    // simple registration: one fixed sort, default SearchObject (id/ids/q/...)
     public static EntityServiceCollection<WebshopDbContext> AddCategories(this IEntityServiceCollection<WebshopDbContext> services)
         => services.For<Category>(e =>
         {

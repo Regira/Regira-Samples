@@ -6,7 +6,7 @@
                     :item="item"
                     :readonly="isReadonly"
                     :feedback="feedback"
-                    :show-delete="item?.id > 0"
+                    :show-delete="!!item && !isNewEntity(item.$id)"
                     :labels="{ save: $t('save'), cancel: $t('cancel'), delete: $t('delete'), restore: $t('restore') }"
                     :modal-title="$t('delete')"
                     @cancel="handleCancel"
@@ -33,7 +33,7 @@
                 <RouterLink v-if="isPopup" :to="{ name: `${config.key}Details`, params: { id: item.$id } }" target="_blank" class="btn btn-outline-secondary" :title="$t('popOut')">
                     <Icon name="popOut" />
                 </RouterLink>
-                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info">
+                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info" :aria-label="$t('overview')">
                     <Icon name="list" /> <span class="d-none d-md-inline ms-1">{{ $t("overview") }}</span>
                 </RouterLink>
             </div>
@@ -143,7 +143,7 @@ import { Feedback, FormButtonsRow, FormSection, FormLabel, Icon, TabContainer, T
 import { useLang } from "@regira/modules/vue/lang"
 import { get } from "@regira/modules/vue/ioc"
 import { Debug } from "@regira/modules/vue/debug"
-import { useForm, type FormEmits, formDefaults } from "@regira/modules/vue/entities"
+import { useForm, type FormEmits, formDefaults, isNewEntity } from "@regira/modules/vue/entities"
 import config from "../config/config"
 import Entity from "../data/Entity"
 import type EntityService from "../data/EntityService"

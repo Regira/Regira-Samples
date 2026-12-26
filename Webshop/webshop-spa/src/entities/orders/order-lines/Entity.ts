@@ -6,7 +6,7 @@ import type { Entity as Product } from "@/entities/products"
 export class OrderLine extends EntityBase {
     id: number = 0 // real for existing rows; useOwnedCollection mints a negative temp id for new rows
     orderId?: number
-    _deleted?: boolean // marked-for-removal — the parent's EntityService.prepareItem drops these before save
+    _deleted?: boolean // marked-for-removal — the library's EntityServiceBase drops these before save
 
     productId?: number
     product?: Product

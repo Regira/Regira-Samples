@@ -20,21 +20,20 @@ using Regira.IO.Storage.FileSystem;
 namespace AssetHub.Api.Extensions;
 
 /*
- * Regira Entities budget (free tier = 5 simple + 2 complex)
- * | Entity             | Classification                          | Running tally |
- * |--------------------|-----------------------------------------|---------------|
- * | Category           | simple                                  | 1/5 simple    |
- * | AssetStatus        | simple                                  | 2/5 simple    |
- * | Location           | simple                                  | 3/5 simple    |
- * | Supplier           | simple                                  | 4/5 simple    |
- * | AssetAttachment    | simple (HasAttachments join)            | 5/5 simple    |
- * | Employee           | complex (typed sort + includes)         | 1/2 complex   |
- * | Asset              | complex (typed sort + includes)         | 2/2 complex   |
- * | AssetAssignment    | owned child via Related() - no slot     | -             |
- * | Warranty           | owned child via Related() - no slot     | -             |
- * | MaintenanceRecord  | owned child via Related() - no slot     | -             |
- * | Attachment         | shared base via WithAttachments - free  | -             |
- * -> 5 simple / 2 complex -> fits free
+ * Entity registrations:
+ * | Entity             | Classification                          |
+ * |--------------------|-----------------------------------------|
+ * | Category           | simple                                  |
+ * | AssetStatus        | simple                                  |
+ * | Location           | simple                                  |
+ * | Supplier           | simple                                  |
+ * | AssetAttachment    | simple (HasAttachments join)            |
+ * | Employee           | complex (typed sort + includes)         |
+ * | Asset              | complex (typed sort + includes)         |
+ * | AssetAssignment    | owned child via Related()               |
+ * | Warranty           | owned child via Related()               |
+ * | MaintenanceRecord  | owned child via Related()               |
+ * | Attachment         | shared base via WithAttachments         |
  */
 public static class ServiceCollectionExtensions
 {
@@ -73,13 +72,7 @@ public static class ServiceCollectionExtensions
     public static EntityServiceCollection<AppDbContext> AddAssetStatuses(this IEntityServiceCollection<AppDbContext> services)
         => services.For<AssetStatus, int, AssetStatusSearchObject>(e =>
         {
-            e.Filter((query, so) =>
-            {
-                if (so?.Kind?.Any() == true) query = query.Where(x => so.Kind.Contains(x.Kind));
-                // AssetStatus has no NormalizedContent (a handful of rows), so ?q= is matched on the title here
-                if (!string.IsNullOrWhiteSpace(so?.Q)) query = query.Where(x => EF.Functions.Like(x.Title!, $"%{so.Q.Trim()}%"));
-                return query;
-            });
+            e.AddFilter<AssetStatusQueryBuilder>();
             e.SortBy(query => query.OrderBy(x => x.SortOrder).ThenBy(x => x.Title));
         });
 

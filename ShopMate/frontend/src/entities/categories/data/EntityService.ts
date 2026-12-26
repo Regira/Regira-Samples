@@ -10,7 +10,6 @@ export class EntityService extends EntityServiceBase<Entity> {
     // The form edits the PARENT links only. Child links are written from the child's side, so they are
     // never sent (undefined → null → the API's Related() sync leaves them untouched).
     protected override prepareItem(item: Entity): Entity {
-        item.parentEntities = item.parentEntities?.filter((x) => !x._deleted)
         const prepared = super.prepareItem(item)
         return Object.assign(this.createInstance(Entity as new () => Entity), prepared, { childEntities: undefined })
     }

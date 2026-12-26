@@ -1,6 +1,6 @@
 <!-- Owned-collection editor for EventItem.Sessions. Each session is a card (too many fields for a table row) with
      its speakers as InputSelectorInline chips (a pure join → nested Related() on the server).
-     Removal marks `_deleted` (undoable until save); the parent's EntityService.prepareItem drops flagged rows at
+     Removal marks `_deleted` (undoable until save); the library's EntityServiceBase drops flagged rows at
      both levels so Related() deletes them by omission. New rows mint negative temp ids and insert with save(). -->
 <script setup lang="ts">
 import { computed } from "vue"

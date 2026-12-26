@@ -1,5 +1,5 @@
 <!-- Owned-collection editor for Asset.Warranties - an editable table of scalar rows.
-     Removal marks `_deleted` (undoable until save); the parent's EntityService.prepareItem drops flagged
+     Removal marks `_deleted` (undoable until save); the library's EntityServiceBase drops flagged
      rows so `Related()` deletes them by omission. New rows mint negative temp ids and insert with save(). -->
 <script setup lang="ts">
 import { useOwnedCollection } from "@regira/modules/vue/entities"
@@ -86,7 +86,7 @@ function add() {
                 </div>
             </div>
             <div class="col-4 col-lg-1"><input v-model.number="newItem.cost" type="number" min="0" step="0.01" class="form-control form-control-sm" :placeholder="$t('cost')" /></div>
-            <div class="col col-lg"><input v-model="newItem.coverage" maxlength="512" class="form-control form-control-sm" :placeholder="$t('coverage')" @keyup.enter="add" /></div>
+            <div class="col col-lg"><input v-model="newItem.coverage" maxlength="512" class="form-control form-control-sm" :placeholder="$t('coverage')" @keydown.enter.prevent="add" /></div>
             <div class="col-auto text-end" style="width: 4.5rem">
                 <button type="button" class="btn btn-sm btn-success" :title="$t('add')" :disabled="!newItem.provider || !newItem.startDate || !newItem.endDate" @click="add">
                     <Icon name="new" />

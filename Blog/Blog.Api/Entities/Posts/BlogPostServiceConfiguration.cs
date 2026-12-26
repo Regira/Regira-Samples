@@ -9,7 +9,7 @@ namespace Blog.Api.Entities.Posts;
 
 public static class BlogPostServiceConfiguration
 {
-    // complex registration (1 complex slot): typed sorting + includes, batch POST /list and /search
+    // complex registration: typed sorting + includes, batch POST /list and /search
     public static EntityServiceCollection<BlogDbContext> AddBlogPosts(this IEntityServiceCollection<BlogDbContext> services)
         => services.For<BlogPost, int, BlogPostSearchObject, BlogPostSortBy, BlogPostIncludes>(e =>
         {

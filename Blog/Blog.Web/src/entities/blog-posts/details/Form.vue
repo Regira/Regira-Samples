@@ -7,7 +7,7 @@
                     :item="item"
                     :readonly="readonly"
                     :feedback="feedback"
-                    :show-delete="item?.id > 0"
+                    :show-delete="!!item && !isNewEntity(item.$id)"
                     :labels="{ save: $t('save'), cancel: $t('cancel'), delete: $t('delete'), restore: $t('restore') }"
                     :modal-title="$t('delete')"
                     @cancel="handleCancel"
@@ -36,7 +36,7 @@
                 >
                     <Icon name="popOut" />
                 </RouterLink>
-                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info">
+                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info" :aria-label="$t('overview')">
                     <Icon name="list" /> <span class="d-none d-md-inline ms-1">{{ $t("overview") }}</span>
                 </RouterLink>
             </div>
@@ -69,7 +69,7 @@
                         </div>
                     </div>
                     <div class="mb-2">
-                        <BlogPostTagOverview v-model="item.tags" />
+                        <BlogPostTagOverview v-model="item.tags" :readonly="readonly" />
                         <FormLabel :label="$t('tags')" />
                     </div>
                 </FormSection>
@@ -148,7 +148,7 @@ import { RouterLink, type RouteRecordRaw } from "vue-router"
 import { Feedback, FormButtonsRow, FormSection, FormLabel, Icon, TabContainer, Tab, DateInput } from "@regira/modules/vue/ui"
 import { useLang } from "@regira/modules/vue/lang"
 import { Debug } from "@regira/modules/vue/debug"
-import { useForm, type FormEmits, formDefaults } from "@regira/modules/vue/entities"
+import { useForm, type FormEmits, formDefaults, isNewEntity } from "@regira/modules/vue/entities"
 import { InputSelector as CategoryInputSelector } from "@/entities/categories"
 import { renderMarkdown, estimateReadingTime } from "@/utilities/markdown"
 import config from "../config/config"

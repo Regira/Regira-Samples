@@ -13,9 +13,8 @@ public class TicketNormalizer(HelpDeskDbContext dbContext, INormalizer normalize
 {
     public override async Task HandleNormalize(Ticket item, CancellationToken token = default)
     {
-        var customer = item.Customer != null
-            ? new { item.Customer.GivenName, item.Customer.FamilyName, item.Customer.Company, item.Customer.Email }
-            : await dbContext.Persons.AsNoTracking()
+        // by the foreign key: a write keeps no more than the key of the Customer reference
+        var customer = await dbContext.Persons.AsNoTracking()
                 .Where(p => p.Id == item.CustomerId)
                 .Select(p => new { p.GivenName, p.FamilyName, p.Company, p.Email })
                 .FirstOrDefaultAsync(token);

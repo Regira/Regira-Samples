@@ -7,7 +7,7 @@ namespace ShopMate.Api.Entities.Categories;
 
 public static class CategoryServiceConfiguration
 {
-    // simple registration with a search object (1 simple slot); RelatedCategory is an owned join row (no slot)
+    // simple registration with a search object; RelatedCategory is an owned join row
     public static EntityServiceCollection<ShopMateDbContext> AddCategories(this IEntityServiceCollection<ShopMateDbContext> services)
         => services.For<Category, int, CategorySearchObject>(e =>
         {

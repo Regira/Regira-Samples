@@ -10,7 +10,7 @@
                     :item="item"
                     :readonly="readonly"
                     :feedback="feedback"
-                    :show-delete="item?.id > 0"
+                    :show-delete="!!item && !isNewEntity(item.$id)"
                     :labels="{ save: $t('save'), cancel: $t('cancel'), delete: $t('delete'), restore: $t('restore') }"
                     :modal-title="$t('delete')"
                     @cancel="handleCancel"
@@ -31,7 +31,7 @@
                 >
                     <Icon name="popOut" />
                 </RouterLink>
-                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info">
+                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info" :aria-label="$t('overview')">
                     <Icon name="list" /> <span class="d-none d-md-inline ms-1">{{ $t("overview") }}</span>
                 </RouterLink>
             </div>
@@ -73,12 +73,12 @@
             <!-- single relation (FK) → the related entity's InputSelector, e.g. <BarInputSelector v-model="item.bar" v-model:idValue="item.barId" /> -->
             <!-- many-to-many / owned rows → InputSelectorInline (@regira/modules/vue/entities): chips that mark
                  _deleted (undoable until save) with the related entity's FormModalButton inside, adds via its
-                 InputSelector + exclude; filter _deleted rows in EntityService.prepareItem. The multi-Selector
+                 InputSelector + exclude; EntityServiceBase leaves the marked rows out of the save. The multi-Selector
                  hard-removes — don't use it here. See entities.patterns.md → owned-m2m recipe. -->
             <!-- child collections go here, e.g. <ChildOverview v-model="item" /> (see entities.advanced.example.md) -->
-            <!-- ⚠️ but NOT a component that brings its own <FormSection>: it would render a titled panel
+            <!-- ⚠️ but NOT a component that brings its own FormSection: it would render a titled panel
                  inside this one. The attachments overview is exactly that — it owns the "files" section, so
-                 place it after </FormSection> below, or in its own <template #files> in a tabbed form. -->
+                 place it after this section closes, or in its own #files template in a tabbed form. -->
         </FormSection>
 
         <!-- <Debug> dumps the live payload, self-gated on $isDebug (?debug=1) — inert in production; curate the payload. -->
@@ -91,7 +91,7 @@ import { onMounted } from "vue"
 import { RouterLink, type RouteRecordRaw } from "vue-router"
 import { Feedback, FormButtonsRow, FormSection, FormLabel, Icon } from "@regira/modules/vue/ui"
 import { Debug } from "@regira/modules/vue/debug"
-import { useForm, type FormEmits, formDefaults } from "@regira/modules/vue/entities"
+import { useForm, type FormEmits, formDefaults, isNewEntity } from "@regira/modules/vue/entities"
 import config from "../config/config"
 import Entity from "../data/Entity"
 import useEntityStore from "../data/store"

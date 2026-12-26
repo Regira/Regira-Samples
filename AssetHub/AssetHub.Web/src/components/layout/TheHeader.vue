@@ -18,11 +18,13 @@ const roleLabel = computed(() => (authStore.hasRole(Roles.ADMIN) ? Roles.ADMIN :
     <nav class="navbar navbar-expand-sm" v-click-outside="closeMenu">
         <div class="container-fluid">
             <router-link class="navbar-brand ah-brand" :to="{ name: 'home' }"><i class="bi bi-box-seam me-1"></i>{{ $tm(title) }}</router-link>
-            <button class="navbar-toggler" type="button" @click.stop="open = !open"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" :aria-label="$t('menu')" :aria-expanded="open" @click.stop="open = !open"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" :class="{ show: open }">
-                <NavBar @select="closeMenu" />
+                <!-- the menu and the search open pages that read the API: hidden while auth is on and nobody is signed in, so a search from the sign-in or reset page opens no page that answers 401 -->
+                <!-- an app with public (allowAnonymous) entity pages drops these two v-ifs. $auth is a union (GlobalAuth): test $auth.enabled first, or read useAuthStore().isAuthenticated (auth.instructions → $auth global) -->
+                <NavBar v-if="!$auth.enabled || $auth.isAuthenticated" @select="closeMenu" />
                 <div class="d-flex ms-auto align-items-center gap-2">
-                    <NavSearch @search="closeMenu" />
+                    <NavSearch v-if="!$auth.enabled || $auth.isAuthenticated" @search="closeMenu" />
                     <router-link v-if="$auth.enabled && $auth.isAuthenticated" class="nav-link" :to="{ name: 'account' }" @click="closeMenu">
                         <!-- the $t fallback guards a token with no name claims at all — never an empty (invisible) link -->
                         <i class="bi bi-person-circle me-1"></i>{{ accountLabel ?? $t("account") }}

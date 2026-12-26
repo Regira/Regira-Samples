@@ -10,11 +10,15 @@
                     :item="item"
                     :readonly="readonly"
                     :feedback="feedback"
-                    :show-delete="item?.id > 0"
+                    :show-delete="!!item && !isNewEntity(item.$id)"
+                    :labels="{ save: $t('save'), cancel: $t('cancel'), delete: $t('delete'), restore: $t('restore') }"
+                    :modal-title="$t('delete')"
                     @cancel="handleCancel"
                     @remove="handleRemove"
                     @restore="handleRestore"
-                />
+                >
+                    <template #delete>{{ $t("deleteItem", { title: item?.$title }) }}</template>
+                </FormButtonsRow>
             </div>
             <div class="col-auto order-2 order-md-3">
                 <!-- In a modal (isPopup) there is no overview to return to — offer a pop-out to the full page instead. -->
@@ -27,7 +31,7 @@
                 >
                     <Icon name="popOut" />
                 </RouterLink>
-                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info">
+                <RouterLink v-else-if="overviewUrl" :to="overviewUrl" class="btn btn-outline-info" :aria-label="$t('overview')">
                     <Icon name="list" /> <span class="d-none d-md-inline ms-1">{{ $t("overview") }}</span>
                 </RouterLink>
             </div>
@@ -79,7 +83,7 @@ import { nextTick, ref } from "vue"
 import { RouterLink, type RouteRecordRaw } from "vue-router"
 import { Feedback, FormButtonsRow, FormSection, FormLabel, Icon } from "@regira/modules/vue/ui"
 import { Debug } from "@regira/modules/vue/debug"
-import { useForm, type FormEmits, formDefaults } from "@regira/modules/vue/entities"
+import { useForm, type FormEmits, formDefaults, isNewEntity } from "@regira/modules/vue/entities"
 import config from "../config/config"
 import Entity, { ReactionPart, SpinStrategy, placeholders } from "../data/Entity"
 import useEntityStore from "../data/store"

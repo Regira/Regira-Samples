@@ -80,16 +80,16 @@ public static class ServiceCollectionExtensions
         services.AddScoped<BalanceService>();
         services.AddScoped<DataSeeder>();
 
-        // Free-tier budget (5 simple + 2 complex):
-        // | Entity                   | Classification                         | Tally        |
-        // | Department               | simple                                 | 1/5 simple   |
-        // | Employee                 | simple (SearchObject)                  | 2/5 simple   |
-        // | CreditYear               | simple                                 | 3/5 simple   |
-        // | CreditAllocation         | simple (SearchObject)                  | 4/5 simple   |
-        // | CreditRequest            | complex (typed SortBy/Includes)        | 1/2 complex  |
-        // | CreditRequestItem        | owned child via Related() - no slot    | -            |
-        // | GroupTraining            | complex (typed SortBy/Includes)        | 2/2 complex  |
-        // | GroupTrainingParticipant | owned join via Related() - no slot     | -            |
+        // Entity registrations:
+        // | Entity                   | Classification                         |
+        // | Department               | simple                                 |
+        // | Employee                 | simple (SearchObject)                  |
+        // | CreditYear               | simple                                 |
+        // | CreditAllocation         | simple (SearchObject)                  |
+        // | CreditRequest            | complex (typed SortBy/Includes)        |
+        // | CreditRequestItem        | owned child via Related()              |
+        // | GroupTraining            | complex (typed SortBy/Includes)        |
+        // | GroupTrainingParticipant | owned join via Related()               |
         return services
             .UseEntities<AppDbContext>(options =>
             {

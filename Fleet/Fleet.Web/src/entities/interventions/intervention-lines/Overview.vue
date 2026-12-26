@@ -1,7 +1,7 @@
 <!-- Owned-collection editor for Intervention.Lines: which intervention types are performed, at what cost.
      A row carries a relation (InterventionType) AND scalars (cost, remarks) -> a table with an InputSelector
-     in the relation column. Removal marks `_deleted` (undoable until save); the parent's
-     EntityService.prepareItem drops flagged rows so Related() deletes them by omission. -->
+     in the relation column. Removal marks `_deleted` (undoable until save); the library's
+     EntityServiceBase drops flagged rows so Related() deletes them by omission. -->
 <script setup lang="ts">
 import { computed } from "vue"
 import { useOwnedCollection } from "@regira/modules/vue/entities"
@@ -87,7 +87,7 @@ function addRow() {
                 </div>
             </div>
             <div class="col">
-                <input v-model="newItem.remarks" class="form-control" maxlength="256" :placeholder="$t('remarks')" @keyup.enter="addRow" />
+                <input v-model="newItem.remarks" class="form-control" maxlength="256" :placeholder="$t('remarks')" @keydown.enter.prevent="addRow" />
             </div>
             <div class="col-auto" style="width: 3rem">
                 <button type="button" class="btn btn-sm btn-success" :disabled="!newItem.interventionTypeId" :title="$t('add')" @click="addRow">

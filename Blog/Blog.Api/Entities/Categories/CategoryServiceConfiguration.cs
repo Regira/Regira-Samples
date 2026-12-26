@@ -7,7 +7,7 @@ namespace Blog.Api.Entities.Categories;
 
 public static class CategoryServiceConfiguration
 {
-    // simple registration (1 simple slot)
+    // simple registration
     public static EntityServiceCollection<BlogDbContext> AddCategories(this IEntityServiceCollection<BlogDbContext> services)
         => services.For<Category, int, CategorySearchObject>(e =>
         {

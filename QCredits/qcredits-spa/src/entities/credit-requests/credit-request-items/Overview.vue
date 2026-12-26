@@ -1,5 +1,5 @@
 <!-- Owned-collection editor for CreditRequest.Items — the purchases/activities of one request.
-     Removal marks `_deleted` (undoable until save); the parent's EntityService.prepareItem drops flagged
+     Removal marks `_deleted` (undoable until save); the library's EntityServiceBase drops flagged
      rows so `Related()` deletes them by omission. New rows mint negative temp ids and insert with save(). -->
 <script setup lang="ts">
 import { computed } from "vue"

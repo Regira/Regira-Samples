@@ -195,5 +195,32 @@
     "unit": "Unit",
     "username": {
         "en": "Username"
+    },
+    "advancedSearch": {
+        "en": "Advanced search"
+    },
+    "clear": {
+        "en": "Clear"
+    },
+    "delete": {
+        "en": "Delete"
+    },
+    "edit": {
+        "en": "Edit"
+    },
+    "filter": {
+        "en": "Filter"
+    },
+    "menu": {
+        "en": "Menu"
+    },
+    "save": {
+        "en": "Save"
+    },
+    "searchIn": {
+        "en": "Search {title}"
+    },
+    "select": {
+        "en": "Select"
     }
 }

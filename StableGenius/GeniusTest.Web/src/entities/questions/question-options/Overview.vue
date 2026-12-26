@@ -1,5 +1,5 @@
 <!-- Owned-collection editor for Question.Options — an editable table of scalar rows.
-     Removal marks `_deleted` (undoable until save); the parent's EntityService.prepareItem drops flagged
+     Removal marks `_deleted` (undoable until save); the library's EntityServiceBase drops flagged
      rows so `Related()` deletes them by omission. New rows mint negative temp ids and insert with save(). -->
 <script setup lang="ts">
 import { useOwnedCollection } from "@regira/modules/vue/entities"
@@ -56,7 +56,7 @@ const { items, newItem, handleSave } = useOwnedCollection<QuestionOption>({ prop
         </div>
         <div v-if="newItem && !readonly" class="row g-2 mb-1 align-items-center">
             <div class="col-6 col-md-2">
-                <input v-model="newItem.text" maxlength="128" class="form-control" :placeholder="$t('newOption')" @keyup.enter="handleSave({ saved: newItem, isNew: true })" />
+                <input v-model="newItem.text" maxlength="128" class="form-control" :placeholder="$t('newOption')" @keydown.enter.prevent="handleSave({ saved: newItem, isNew: true })" />
             </div>
             <div class="col-6 col-md-2">
                 <input v-model="newItem.praiseAs" maxlength="128" class="form-control" :placeholder="$t('praiseAsPlaceholder')" :title="$t('praiseAsHint')" />

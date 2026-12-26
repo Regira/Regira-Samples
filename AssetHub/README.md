@@ -7,8 +7,8 @@ warranties, maintenance records and file attachments. Administrators manage the 
 
 | Part | Tech | URL |
 |---|---|---|
-| `AssetHub.Api` | .NET 10 Web API, Regira Entities 6.4, EF Core 10 + SQLite, ASP.NET Identity + JWT, Serilog, OpenAPI + Scalar | http://localhost:5801 (`/scalar`, `/openapi/v1.json`) |
-| `AssetHub.Web` | Vue 3 + Vite 8 + TypeScript 6, `@regira/modules` 6.4 (full scaffold), Bootstrap 5 | http://localhost:5802 (strict port, proxies `/api` to 5801) |
+| `AssetHub.Api` | .NET 10 Web API, Regira Entities 6.7, EF Core 10 + SQLite, ASP.NET Identity + JWT, Serilog, OpenAPI + Scalar | http://localhost:5801 (`/scalar`, `/openapi/v1.json`) |
+| `AssetHub.Web` | Vue 3 + Vite 8 + TypeScript 6, `@regira/modules` 6.7 (full scaffold), Bootstrap 5 | http://localhost:5802 (strict port, proxies `/api` to 5801) |
 
 ## Running it
 
@@ -61,7 +61,7 @@ accounts before deploying anywhere.
 
 ## Back-end design
 
-### Entities and the free-tier budget (5 simple + 2 complex)
+### Entities (5 simple + 2 complex registrations)
 
 | Entity | Registration | Notes |
 |---|---|---|
@@ -72,9 +72,9 @@ accounts before deploying anywhere.
 | `AssetAttachment` | simple | per-owner attachment join (`HasAttachments`) |
 | `Employee` | complex | typed sort + includes (`Assignments`), `CurrentAssetCount` via a processor |
 | `Asset` | complex | typed sort + includes (`Assignments`, `Warranties`, `MaintenanceRecords`, `Attachments`) |
-| `AssetAssignment`, `Warranty`, `MaintenanceRecord` | owned via `e.Related()` | no slot, no controller |
+| `AssetAssignment`, `Warranty`, `MaintenanceRecord` | owned via `e.Related()` | no registration, no controller |
 
-The API logs `Regira.Entities: 5 simple / 2 complex registered -> tier = free` at startup.
+The API logs `Regira.Entities: 5 simple / 2 complex registered` at startup.
 
 ### Notable decisions
 
@@ -101,7 +101,7 @@ AssetHub.Api/
   Controllers/        entity controllers, attachment controller, workflow + dashboard, auth controllers
   Data/               AppDbContext (IdentityDbContext), Seeding/DataSeeder.cs
   Entities/<Name>/    model, DTOs, search object, sort/includes enums, preppers, query builders, processors
-  Extensions/         AddEntityServices() with the budget tally
+  Extensions/         AddEntityServices() with the entity registrations
   Infrastructure/     HostingExtensions (services + pipeline), Security (roles, write filter, dev mailer)
   Services/           AssetWorkflowService, WorkflowContext
 AssetHub.Web/

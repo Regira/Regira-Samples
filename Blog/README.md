@@ -30,9 +30,9 @@ A full-stack blog: a .NET 10 API (Regira Entities) that manages and publishes bl
 
 - Template: `BasicApi` (no authentication was requested), Serilog, OpenAPI + Scalar, SQLite +
   `EnsureCreated()`, Mapster, every controller under the central `api` route prefix.
-- Entity budget (free tier = 5 simple + 2 complex): `Category` simple, `Tag` simple, `BlogPost` complex
+- Entity registrations: `Category` simple, `Tag` simple, `BlogPost` complex
   (typed `BlogPostSortBy` + `[Flags] BlogPostIncludes`), `BlogPostTag` is an owned many-to-many join synced by
-  `e.Related(x => x.Tags)` (no slot). Startup logs `2 simple / 1 complex registered -> tier = free`.
+  `e.Related(x => x.Tags)`. Startup logs `2 simple / 1 complex registered`.
 - Pipeline pieces:
   - `SlugPrepper<T>` - generates a unique slug from the title when empty (also counts rows pending in the change tracker).
   - `BlogPostPrepper` - derives `ReadingTimeMinutes`; stamps `PublishedAt` on first publication and keeps the stored date otherwise.

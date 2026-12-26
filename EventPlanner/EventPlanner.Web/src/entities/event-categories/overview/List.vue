@@ -3,7 +3,7 @@
         <div class="row fw-bold border-bottom pb-2">
             <div class="col-auto">
                 <span v-if="config.isComplex" class="btn btn-link p-1 disabled"><Icon name="edit" /></span>
-                <button v-else type="button" class="btn btn-default" disabled><Icon :name="config.key" /></button>
+                <button v-else type="button" class="btn btn-default" disabled aria-hidden="true"><Icon :name="config.key" /></button>
             </div>
             <div class="col">{{ $t("title") }}</div>
             <div class="col d-none d-md-block">{{ $t("description") }}</div>

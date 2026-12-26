@@ -12,8 +12,8 @@ Each sample carries its own `README.md` covering what it does, how to run it, an
 (and deviations) the agent made along the way, plus the `prompt.txt` it was generated from. That file
 holds the domain; three standing lines went with every one — use the Regira MCP server for anything
 Regira, seed the database through the entity services, and close with a README documenting the run. The samples
-were not touched after their generating session completed — except [StableGenius](StableGenius/), which
-was developed a little further afterwards with vibe coding.
+were not developed further after their generating session, apart from upgrades to newer Regira releases — except
+[StableGenius](StableGenius/), which was developed a little further afterwards with vibe coding.
 
 | Site | URL |
 |---|---|
@@ -22,15 +22,15 @@ was developed a little further afterwards with vibe coding.
 | 📦 Package sources | [Regira/Regira-Packages](https://github.com/Regira/Regira-Packages) |
 | 🏭 Production sample | [Regira/Regira-PIM-Backend](https://github.com/Regira/Regira-PIM-Backend) |
 
-> ✅ **No license key required.** Every sample stays inside the Regira Entities **free tier**
-> (≤ 5 simple + 2 complex entity registrations) — AssetHub and HelpDesk use all seven slots.
-> To raise the limits, add a key under `Regira:LicenseKeys` in your configuration and call `services.UseRegira(configuration)` before `UseEntities()`.
+> ✅ **No license key required to run the samples.** Regira Entities has no limit on the number of entity registrations,
+> and development, evaluation and tests are free. Production use above the Community terms needs a plan: see
+> [regira.com/licensing](https://regira.com/licensing).
 
 ---
 
 ## The samples
 
-| Sample | Domain | Entity budget | Primary seed | Front-end character |
+| Sample | Domain | Entity registrations | Primary seed | Front-end character |
 |---|---|---|---|---|
 | [AssetHub](AssetHub/) | Company asset management — assets, assignments, warranties, maintenance, attachments | 5 simple / 2 complex | 500 assets | Inventory table/card toggle, color-coded status chips, dashboard |
 | [Blog](Blog/) | Blog publishing — posts, categories, tags | 2 simple / 1 complex | 500 posts | Editorial reader site **and** a `/manage` studio in one SPA |
@@ -54,7 +54,7 @@ Pick the one closest to the pattern you need:
 
 | Framework capability | Where to look |
 |---|---|
-| Owned collections & m2m joins via `e.Related()` (no registration slot) | every sample |
+| Owned collections & m2m joins via `e.Related()` (no registration of their own) | every sample |
 | Computed read-side fields via processors | [Blog](Blog/) (post counts), [EventPlanner](EventPlanner/) (seats taken, wait list), [QCredits](QCredits/) (credit balances), [HelpDesk](HelpDesk/) (comment counts, hides internal notes), [AssetHub](AssetHub/) (current asset count) |
 | Write-side business rules via preppers | [RoomPlanner](RoomPlanner/) (no double booking, capacity, per-room approval), [EventPlanner](EventPlanner/) (capacity and wait list), [Fleet](Fleet/) (supplier capabilities, cost totals), [Webshop](Webshop/) (server-side pricing, price-tamper guard), [StableGenius](StableGenius/) (positivity guard: no negative words, no spoilers) |
 | Server-owned fields & generated codes | [Webshop](Webshop/) (`e.ServerOwned` order codes), [HelpDesk](HelpDesk/) (`HD-000123` ticket codes), [AssetHub](AssetHub/) (`AST-00001` asset tags), [ShopMate](ShopMate/) (`[ServerOwned]` sort order) |
@@ -65,7 +65,7 @@ Pick the one closest to the pattern you need:
 | JWT sign-in, roles and row-level security (global filter query builders) | [HelpDesk](HelpDesk/) (customers see their own tickets), [QCredits](QCredits/) (employees see their own requests), [EventPlanner](EventPlanner/) (own registrations, hidden drafts), [AssetHub](AssetHub/) (write tiers only) |
 | Hard delete with `Restrict` → 409 instead of soft delete (`IArchivable`) | [AssetHub](AssetHub/), [Blog](Blog/) |
 | Self-referencing many-to-many hierarchy | [ShopMate](ShopMate/) (categories with multiple parents) |
-| Free-tier overflow remedy (role-discriminated party) | [HelpDesk](HelpDesk/) (`Person` with a role, instead of Customer/Agent/Admin) |
+| One role-discriminated party type | [HelpDesk](HelpDesk/) (`Person` with a role, instead of Customer/Agent/Admin) |
 | Hand-built public UI next to a scaffolded back office | [Webshop](Webshop/) (storefront + `/admin`), [Blog](Blog/) (reader site + `/manage`) |
 | Calling the API origin directly with CORS instead of a dev proxy | [QCredits](QCredits/) |
 | Seed data from CSV files (`Regira.Office.Csv`), reloadable at runtime | [StableGenius](StableGenius/) |
@@ -77,18 +77,18 @@ Pick the one closest to the pattern you need:
 
 | Layer | Technology |
 |---|---|
-| API | .NET 10 / ASP.NET Core, [`Regira.Entities.Web`](https://www.nuget.org/packages/Regira.Entities.Web) 6.4.0 |
+| API | .NET 10 / ASP.NET Core, [`Regira.Entities.Web`](https://www.nuget.org/packages/Regira.Entities.Web) 6.7.2 |
 | ORM | [Entity Framework Core](https://www.nuget.org/packages/microsoft.entityframeworkcore/) 10 (SQLite) |
 | DTO mapping | [Mapster](https://www.nuget.org/packages/Mapster/) via `Regira.Entities.Mapping.Mapster` |
 | API docs | OpenAPI + [Scalar](https://www.nuget.org/packages/Scalar.AspNetCore) (`/scalar`) |
 | Seed data | [Bogus](https://www.nuget.org/packages/Bogus), seeded through `IEntityService<>` |
 | Logging | [Serilog](https://www.nuget.org/packages/Serilog) |
 | Authentication (4 samples) | ASP.NET Identity + [`Regira.Security.Authentication.Web`](https://www.nuget.org/packages/Regira.Security.Authentication.Web) (JWT) |
-| SPA | Vue 3.5 + TypeScript 6 + Vite 8, Pinia 3, vue-router 5, Bootstrap 5 |
-| SPA framework | [`@regira/modules`](https://www.npmjs.com/package/@regira/modules) 6.4.0 (entities client, UI kit, scaffolder) |
+| SPA | Vue 3.5 + TypeScript 6 + Vite 8, Pinia 4, vue-router 5, Bootstrap 5 |
+| SPA framework | [`@regira/modules`](https://www.npmjs.com/package/@regira/modules) 6.7.2 (entities client, UI kit, scaffolder) |
 
-StableGenius differs slightly: it still uses the 6.3.3 packages, reads its seed data from CSV files
-(`Regira.Office.Csv.CsvHelper`) instead of Bogus, and has an xUnit test project.
+StableGenius differs slightly: it reads its seed data from CSV files (`Regira.Office.Csv.CsvHelper`) instead of
+Bogus, and has an xUnit test project.
 
 Everything installs straight from nuget.org / npmjs.com — no custom feed or private registry needed.
 
@@ -230,7 +230,7 @@ services.For<Intervention, InterventionSearchObject, InterventionSortBy, Interve
             query = query.Include(x => x.Lines!).ThenInclude(l => l.InterventionType);
         return query;
     });
-    e.Related<InterventionLine>(x => x.Lines);   // owned child rows — no registration slot, no controller
+    e.Related<InterventionLine>(x => x.Lines);   // owned child rows — no registration, no controller
     e.AddPrepper<InterventionPrepper>();         // supplier capability check + TotalCost from the lines
     e.AddNormalizer<InterventionNormalizer>();   // folds plate, supplier and type titles into ?q=
     e.AddReactor<InterventionInvoiceReactor>();  // re-totals the affected invoice after the commit
@@ -332,4 +332,4 @@ front-end split, runtime verification, deviations from the generated scaffold) l
 ## License
 
 MIT — see [LICENSE](LICENSE). The referenced Regira packages keep their own licenses (most Apache-2.0; the
-Entities registration packages are commercial with a free tier).
+Entities registration packages are commercial, with a free Community license).

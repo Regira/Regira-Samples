@@ -7,8 +7,8 @@ interventions. A dashboard layout with KPI tiles, charts, status badges and serv
 
 | Part | Tech | URL |
 |---|---|---|
-| Back-end `Fleet.Api` | .NET 10, ASP.NET Core controllers, Regira Entities 6.4 (EF Core 10 + SQLite, Mapster), Serilog, OpenAPI + Scalar, Bogus | http://localhost:5831 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
-| Front-end `Fleet.Web` | Vue 3 + TypeScript + Vite 8, Pinia, vue-router 5, Bootstrap 5, `@regira/modules` 6.4 (full reference scaffold, no auth) | http://localhost:5832 (strictPort, proxies `/api` to 5831) |
+| Back-end `Fleet.Api` | .NET 10, ASP.NET Core controllers, Regira Entities 6.7 (EF Core 10 + SQLite, Mapster), Serilog, OpenAPI + Scalar, Bogus | http://localhost:5831 (Scalar UI: `/scalar`, OpenAPI: `/openapi/v1.json`) |
+| Front-end `Fleet.Web` | Vue 3 + TypeScript + Vite 8, Pinia, vue-router 5, Bootstrap 5, `@regira/modules` 6.7 (full reference scaffold, no auth) | http://localhost:5832 (strictPort, proxies `/api` to 5831) |
 
 ## Run it
 
@@ -34,8 +34,8 @@ npm run build        # vue-tsc -b + vite build
 | `Vehicle` | complex (typed `VehicleSortBy`) | plate, VIN, make/model/year, type, fuel, status, mileage, department/driver, next service date |
 | `Intervention` | complex (typed `InterventionSortBy` + `[Flags] InterventionIncludes`) | vehicle, supplier, optional invoice, status, priority, dates, mileage; owns `InterventionLine` rows (type + cost) via `Related()` |
 
-Free-tier budget: **3 simple / 2 complex** (logged at startup: `Regira.Entities: 3 simple / 2 complex registered -> tier = free`).
-The two join/child collections are owned (`Related()`), so they cost no slot and have no controller.
+Entity registrations: **3 simple / 2 complex** (logged at startup: `Regira.Entities: 3 simple / 2 complex registered`).
+The two join/child collections are owned (`Related()`), so they have no registration and no controller.
 
 Business rules (server-side, `InterventionPrepper` / invoice prepper):
 

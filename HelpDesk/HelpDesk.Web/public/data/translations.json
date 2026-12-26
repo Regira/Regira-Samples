@@ -541,5 +541,59 @@
     },
     "workspace": {
         "en": "Workspace"
+    },
+    "advancedSearch": {
+        "en": "Advanced search"
+    },
+    "changePasswordFailed": {
+        "en": "Unfortunately, changing the password failed."
+    },
+    "clear": {
+        "en": "Clear"
+    },
+    "confirmPassword": {
+        "en": "Confirm password"
+    },
+    "currentPassword": {
+        "en": "Current password"
+    },
+    "download": {
+        "en": "Download"
+    },
+    "edit": {
+        "en": "Edit"
+    },
+    "filter": {
+        "en": "Filter"
+    },
+    "newPassword": {
+        "en": "New password"
+    },
+    "password": {
+        "en": "Password"
+    },
+    "passwordChanged": {
+        "en": "Password changed."
+    },
+    "passwordReset": {
+        "en": "Password reset."
+    },
+    "passwordsDontMatch": {
+        "en": "Passwords don't match."
+    },
+    "remove": {
+        "en": "Remove"
+    },
+    "replaceFile": {
+        "en": "Replace file"
+    },
+    "resetPasswordFailed": {
+        "en": "Unfortunately, resetting the password failed."
+    },
+    "searchIn": {
+        "en": "Search {title}"
+    },
+    "select": {
+        "en": "Select"
     }
 }

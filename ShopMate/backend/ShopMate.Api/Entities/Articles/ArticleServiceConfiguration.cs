@@ -9,7 +9,7 @@ namespace ShopMate.Api.Entities.Articles;
 
 public static class ArticleServiceConfiguration
 {
-    // complex registration (1 complex slot); ArticleCategory is an owned join row (no slot)
+    // complex registration; ArticleCategory is an owned join row
     public static EntityServiceCollection<ShopMateDbContext> AddArticles(this IEntityServiceCollection<ShopMateDbContext> services)
         => services.For<Article, ArticleSearchObject, ArticleSortBy, ArticleIncludes>(e =>
         {

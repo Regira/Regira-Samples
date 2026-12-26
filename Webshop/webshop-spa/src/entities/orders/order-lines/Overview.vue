@@ -1,5 +1,5 @@
 <!-- Owned-collection editor for Order.OrderLines — an editable table of rows that carry a relation (product) and a scalar (quantity).
-     Removal marks `_deleted` (undoable until save); the parent's EntityService.prepareItem drops flagged rows so
+     Removal marks `_deleted` (undoable until save); the library's EntityServiceBase drops flagged rows so
      `Related()` deletes them by omission. New rows mint negative temp ids and insert with the parent's save().
      Prices are server-owned: the API prices new lines from the product and keeps existing lines at their ordered price. -->
 <script setup lang="ts">
@@ -60,7 +60,7 @@ function addLine() {
                 />
             </div>
             <div class="col-3 col-md-2">
-                <input type="number" min="1" max="99" v-model.number="newItem.quantity" class="form-control" @keyup.enter="addLine" />
+                <input type="number" min="1" max="99" v-model.number="newItem.quantity" class="form-control" @keydown.enter.prevent="addLine" />
             </div>
             <div class="col-2 d-none d-md-block text-end text-body-secondary">{{ newItem.product ? money(newItem.product.price) : "" }}</div>
             <div class="col-2"></div>

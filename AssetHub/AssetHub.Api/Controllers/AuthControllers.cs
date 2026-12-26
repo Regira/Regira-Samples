@@ -1,12 +1,9 @@
 using AssetHub.Api.Data;
 using AssetHub.Api.Infrastructure.Security;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.AspNetCore.Mvc;
 using Regira.Security.Authentication.Jwt.Abstraction;
+using Regira.Security.Authentication.Jwt.Extensions;
 using Regira.Security.Authentication.Web.Controllers;
-using Regira.Security.Authentication.Web.Models;
 
 namespace AssetHub.Api.Controllers;
 
@@ -22,6 +19,5 @@ public class UsersController(UserManager<AppUser> userManager)
     : UserControllerBase<AppUser>(userManager)
 {
     // POST users carries no role check of its own: only administrators may create accounts
-    [Authorize(Roles = Roles.Admin)]
-    public override Task<IActionResult> Create(UserInput model, [FromServices] IEmailSender mailer) => base.Create(model, mailer);
+    protected override Task<bool> CanCreateUser() => Task.FromResult(User.FindRoles().Contains(Roles.Admin));
 }

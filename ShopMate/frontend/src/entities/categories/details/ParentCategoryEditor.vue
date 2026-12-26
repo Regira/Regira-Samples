@@ -1,6 +1,6 @@
 <!--
     Owned m2m editor for Category.ParentEntities (self-referencing join RelatedCategory).
-    Removing a persisted chip marks `_deleted` (undoable until save); EntityService.prepareItem drops them so
+    Removing a persisted chip marks `_deleted` (undoable until save); EntityServiceBase drops them so
     the API's Related() sync deletes by omission. Self-relation: this slice's own components are deep-imported.
 -->
 <script setup lang="ts">

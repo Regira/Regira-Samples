@@ -54,8 +54,8 @@ The scaffolded Regira app shell (config-driven dashboard + navbar) with one enti
 
 ## Back-end design
 
-**Regira Entities free-tier budget (5 simple + 2 complex)** - confirmed at startup:
-`Regira.Entities: 3 simple / 2 complex registered -> tier = free`.
+**Regira Entities registrations** - logged at startup:
+`Regira.Entities: 3 simple / 2 complex registered`.
 
 | Entity | Registration | Notes |
 |---|---|---|
@@ -63,7 +63,7 @@ The scaffolded Regira app shell (config-driven dashboard + navbar) with one enti
 | `Brand` | simple `For<Brand>()` | normalized full-text `?q=` |
 | `Promotion` | simple `For<Promotion, int, PromotionSearchObject>()` | `?live=true` = active and inside its validity period (`IHasStartEndDate`) |
 | `Product` (primary, 500 seeded) | complex `For<Product, ProductSearchObject, ProductSortBy, EntityIncludes>()` | `ProductQueryBuilder` (category, brand, price, rating, on sale, in stock, featured, published); typed sorting; category + brand eager-loaded for every row |
-| `Order` | complex `For<Order, OrderSearchObject, OrderSortBy, OrderIncludes>()` | owns `OrderLine` via `e.Related()` (no slot); lines gated behind `?includes=Lines` (Details loads them) |
+| `Order` | complex `For<Order, OrderSearchObject, OrderSortBy, OrderIncludes>()` | owns `OrderLine` via `e.Related()`; lines gated behind `?includes=Lines` (Details loads them) |
 
 Key behaviours:
 - **Server-owned order data**: `Code` is minted on create with `e.ServerOwned(x => x.Code, ...)` and restored on update;
@@ -128,4 +128,4 @@ is not observable from inside the session and is therefore not reported.
 Built by **Claude** (Anthropic), model **Claude Opus 5.5**, running as a **Claude Code general-purpose sub-agent**
 with **low reasoning effort**, following the Regira MCP documentation server's golden path
 (bootstrap guide -> package cards -> heading-scoped guides -> generators).
-Framework: [Regira](https://regira.com) (`Regira.Entities.*` 6.4.0, `@regira/modules` 6.4.0).
+Framework: [Regira](https://regira.com) (`Regira.Entities.*` 6.7.2, `@regira/modules` 6.7.2).

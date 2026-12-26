@@ -2,6 +2,8 @@ using EventPlanner.Api.Data;
 using EventPlanner.Api.Entities.Events;
 using EventPlanner.Api.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
+using Regira.Entities.EFcore.Extensions;
+using Regira.Entities.Keywords.Abstractions;
 using Regira.Entities.Models;
 using Regira.Entities.Models.Abstractions;
 using Regira.Entities.Preppers.Abstractions;
@@ -9,7 +11,7 @@ using Regira.Entities.QueryBuilders.Abstractions;
 
 namespace EventPlanner.Api.Entities.Registrations;
 
-public class RegistrationQueryBuilder : FilteredQueryBuilderBase<Registration, int, RegistrationSearchObject>
+public class RegistrationQueryBuilder(IQKeywordHelper qHelper) : FilteredQueryBuilderBase<Registration, int, RegistrationSearchObject>
 {
     public override IQueryable<Registration> Build(IQueryable<Registration> query, RegistrationSearchObject? so)
     {
@@ -24,14 +26,7 @@ public class RegistrationQueryBuilder : FilteredQueryBuilderBase<Registration, i
             query = so.Upcoming.Value ? query.Where(x => x.Event!.EndDate >= today) : query.Where(x => x.Event!.EndDate < today);
         }
         // Registration has no NormalizedContent, so the global ?q= filter does not apply: match employee or event here
-        foreach (var term in (so.Q ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(t => t.Trim('*')).Where(t => t.Length > 0))
-        {
-            var pattern = $"%{term}%";
-            query = query.Where(x =>
-                EF.Functions.Like(x.User!.FirstName!, pattern) || EF.Functions.Like(x.User!.LastName!, pattern)
-                || EF.Functions.Like(x.User!.Email!, pattern) || EF.Functions.Like(x.Event!.Title!, pattern));
-        }
-        return query;
+        return query.FilterQ(qHelper.Parse(so.Q), x => x.User!.FirstName, x => x.User!.LastName, x => x.User!.Email, x => x.Event!.Title);
     }
 }
 

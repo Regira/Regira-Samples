@@ -11,7 +11,7 @@ export interface ReservationRoom {
     approvalStatus?: RoomApprovalStatus
     decidedOn?: string
     decisionNote?: string
-    _deleted?: boolean // marked-for-removal — the parent's EntityService.prepareItem drops these before save
+    _deleted?: boolean // marked-for-removal — the library's EntityServiceBase drops these before save
 }
 
 export type Entity = ReservationRoom

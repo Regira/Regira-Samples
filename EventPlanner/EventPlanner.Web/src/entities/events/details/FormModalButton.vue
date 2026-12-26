@@ -1,5 +1,10 @@
 <template>
-    <button type="button" class="btn btn-default" @click="open">
+    <button
+        type="button"
+        class="btn btn-default"
+        :aria-label="$slots.default ? undefined : modalTitle || $t(config.detailsTitle || '')"
+        @click="open"
+    >
         <slot>
             <Icon :name="config.key" />
         </slot>
@@ -18,7 +23,7 @@
                 <Form
                     v-model="item"
                     :initial-tab="initialTab"
-                    :readonly="readonly || !canWrite(config.key)"
+                    :readonly="readonly || config.canWrite?.() === false"
                     :is-popup="true"
                     @cancel="handleCancel"
                     @save="handleSave"
@@ -33,13 +38,11 @@
 import { computed, type Ref } from "vue"
 import { Icon, injectModal } from "@regira/modules/vue/ui"
 import { FormStates, useModal, type FormModalEmits, type SaveResult } from "@regira/modules/vue/entities"
-import { useAccess } from "@/access"
 import config from "../config/config"
 import Entity from "../data/Entity"
 import useEntityStore from "../data/store"
 import Form from "./Form.vue"
 
-const { canWrite } = useAccess()
 const Modal = injectModal() // resolves the app-wide modal (modalPlugin swap-aware)
 
 interface Emits extends /* @vue-ignore */ FormModalEmits<Entity> {}

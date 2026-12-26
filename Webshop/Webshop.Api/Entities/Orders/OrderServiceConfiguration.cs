@@ -14,7 +14,7 @@ public static class OrderServiceConfiguration
     public static string NewOrderCode()
         => "WS-" + new string(Enumerable.Range(0, 8).Select(_ => CodeAlphabet[Random.Shared.Next(CodeAlphabet.Length)]).ToArray());
 
-    // complex registration (1 complex slot): typed sorting + named includes; OrderLine is an owned child (no slot)
+    // complex registration: typed sorting + named includes; OrderLine is an owned child
     public static EntityServiceCollection<WebshopDbContext> AddOrders(this IEntityServiceCollection<WebshopDbContext> services)
         => services.For<Order, OrderSearchObject, OrderSortBy, OrderIncludes>(e =>
         {

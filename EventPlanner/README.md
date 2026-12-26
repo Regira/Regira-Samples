@@ -6,8 +6,8 @@ back-office for locations, speakers, event categories and participant registrati
 
 | Part | Path | Stack | URL |
 |---|---|---|---|
-| Back-end API | `EventPlanner.Api/` | .NET 10, ASP.NET Core, EF Core 10 + SQLite, Regira Entities 6.4 (free tier), ASP.NET Identity + Regira JWT auth, Serilog, OpenAPI + Scalar | http://localhost:5821 (Scalar UI: `/scalar`) |
-| Front-end SPA | `EventPlanner.Web/` | Vue 3 + TypeScript + Vite 8, Pinia, `@regira/modules` 6.4 (full scaffold), Bootstrap 5 + Bootstrap Icons | http://localhost:5822 |
+| Back-end API | `EventPlanner.Api/` | .NET 10, ASP.NET Core, EF Core 10 + SQLite, Regira Entities 6.7, ASP.NET Identity + Regira JWT auth, Serilog, OpenAPI + Scalar | http://localhost:5821 (Scalar UI: `/scalar`) |
+| Front-end SPA | `EventPlanner.Web/` | Vue 3 + TypeScript + Vite 8, Pinia, `@regira/modules` 6.7 (full scaffold), Bootstrap 5 + Bootstrap Icons | http://localhost:5822 |
 
 ## Running it
 
@@ -60,8 +60,7 @@ Entities/<Entity>/      model, DTOs, search object, query builders, preppers, pr
 Infrastructure/         HostingExtensions (DI + pipeline), Security/ (roles, ICurrentUser, write filter, claims factory)
 ```
 
-**Regira Entities budget (free tier: 5 simple + 2 complex)** — logged at start-up as
-`3 simple / 2 complex registered → tier = free`:
+**Regira Entities registrations** — logged at start-up as `3 simple / 2 complex registered`:
 
 | Entity | Registration | Notes |
 |---|---|---|

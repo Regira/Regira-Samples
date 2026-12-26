@@ -8,8 +8,8 @@ pilasters, a crystal chandelier, laurel wreaths, a Greek-key trim, gold-leaf con
 
 It's a parody of superlative-heavy bragging. No real person's name, photo or logo is used.
 
-> **Developed further with vibe coding.** The other samples in this repository were not touched after their
-> generating session completed. This one was developed a little further afterwards through vibe coding:
+> **Developed further with vibe coding.** The other samples in this repository were not developed further after
+> their generating session, apart from upgrades to newer Regira releases. This one was developed a little further afterwards through vibe coding:
 > IIS hosting under a sub-path, a bigger question bank and a handful of gameplay tweaks. So it shows more
 > than a single session produced.
 
@@ -174,7 +174,7 @@ These are the scaffolded Regira slices, re-themed white and gold:
 | `Reaction` | simple | modal form; the praise-template bank |
 | `Game` | complex (typed sort by score + `Answers` include) | only the player name is editable; scores are `[ServerOwned]` and written by `PlayService` alone |
 
-Budget: 2 of 5 simple and 1 of 2 complex slots (free tier).
+Entity registrations: 2 simple and 1 complex.
 
 The staff area has no authentication; that is a deliberate choice. Anyone who knows the URL can edit
 questions or press the reset button. If that ever changes, add the Regira auth plugin

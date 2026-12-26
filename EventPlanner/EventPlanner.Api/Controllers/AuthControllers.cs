@@ -1,12 +1,9 @@
 using EventPlanner.Api.Entities.Users;
 using EventPlanner.Api.Infrastructure.Security;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.AspNetCore.Mvc;
 using Regira.Security.Authentication.Jwt.Abstraction;
+using Regira.Security.Authentication.Jwt.Extensions;
 using Regira.Security.Authentication.Web.Controllers;
-using Regira.Security.Authentication.Web.Models;
 
 namespace EventPlanner.Api.Controllers;
 
@@ -21,6 +18,5 @@ public class UsersController(UserManager<AppUser> userManager)
     : UserControllerBase<AppUser>(userManager)
 {
     // creating accounts is an administrator task (the base only requires a signed-in caller)
-    [Authorize(Roles = Roles.Admin)]
-    public override Task<IActionResult> Create(UserInput model, [FromServices] IEmailSender mailer) => base.Create(model, mailer);
+    protected override Task<bool> CanCreateUser() => Task.FromResult(User.FindRoles().Contains(Roles.Admin));
 }

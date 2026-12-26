@@ -1,5 +1,5 @@
 <!-- Owned-collection editor for Asset.MaintenanceRecords - an editable table of scalar rows.
-     Removal marks `_deleted` (undoable until save); the parent's EntityService.prepareItem drops flagged rows. -->
+     Removal marks `_deleted` (undoable until save); the library's EntityServiceBase drops flagged rows. -->
 <script setup lang="ts">
 import { computed } from "vue"
 import { useOwnedCollection } from "@regira/modules/vue/entities"
@@ -68,7 +68,7 @@ function add() {
                     <option v-for="t in maintenanceTypes" :key="t" :value="t">{{ $t("maintenance" + t) }}</option>
                 </select>
             </div>
-            <div class="col-12 col-lg-3"><input v-model="newItem.title" maxlength="128" class="form-control form-control-sm" :placeholder="$t('title')" @keyup.enter="add" /></div>
+            <div class="col-12 col-lg-3"><input v-model="newItem.title" maxlength="128" class="form-control form-control-sm" :placeholder="$t('title')" @keydown.enter.prevent="add" /></div>
             <div class="col-6 col-lg-2"><input v-model="newItem.performedBy" maxlength="96" class="form-control form-control-sm" :placeholder="$t('performedBy')" /></div>
             <div class="col-6 col-lg-1"><input v-model.number="newItem.cost" type="number" min="0" step="0.01" class="form-control form-control-sm" :placeholder="$t('cost')" /></div>
             <div class="col col-lg"><input v-model="newItem.nextDueDate" type="date" class="form-control form-control-sm" :title="$t('nextDue')" /></div>

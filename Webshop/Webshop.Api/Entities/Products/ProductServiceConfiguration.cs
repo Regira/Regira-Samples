@@ -9,7 +9,7 @@ namespace Webshop.Api.Entities.Products;
 
 public static class ProductServiceConfiguration
 {
-    // complex registration (1 complex slot): typed sorting for the storefront's sort dropdown
+    // complex registration: typed sorting for the storefront's sort dropdown
     public static EntityServiceCollection<WebshopDbContext> AddProducts(this IEntityServiceCollection<WebshopDbContext> services)
         => services.For<Product, ProductSearchObject, ProductSortBy, EntityIncludes>(e =>
         {

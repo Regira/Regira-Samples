@@ -60,7 +60,7 @@ onMounted(async () => {
             <router-link class="navbar-brand" :to="{ name: 'home' }">
                 {{ $tm(title) }} <span class="badge text-bg-dark fw-normal ms-1">{{ $t("studio") }}</span>
             </router-link>
-            <button class="navbar-toggler" type="button" @click.stop="open = !open"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" :aria-label="$t('menu')" :aria-expanded="open" @click.stop="open = !open"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" :class="{ show: open }">
                 <NavBar @select="closeMenu" />
                 <div class="d-flex ms-auto align-items-center gap-2 flex-wrap py-2 py-sm-0">

@@ -38,7 +38,7 @@ Template `BasicApi` (no authentication) from the Regira bootstrap guide: Serilog
 `ConfigureDefaultJsonOptions()`, a central `api` route prefix, SQLite with `Foreign Keys=True`,
 `EnsureCreated()` and seeding between `Build()` and `Run()`.
 
-### Entities (free tier: 3 simple / 1 complex)
+### Entities (3 simple / 1 complex)
 
 | Entity | Registration | Notes |
 |---|---|---|
@@ -96,7 +96,7 @@ App-specific classes use the `sm-` prefix; the theme lives in `src/assets/theme.
 
 ## Verification
 
-- `dotnet build` - 0 warnings, 0 errors; startup logs `3 simple / 1 complex registered -> tier = free` and no warnings.
+- `dotnet build` - 0 warnings, 0 errors; startup logs `3 simple / 1 complex registered` and no warnings.
 - API round-trips: create -> update -> update again -> re-read (categories survive, `SortOrder` unchanged),
   PATCH `isActive`, reorder, category filter, 400 on an unknown list, 409 on deleting a used category,
   category parent links saved twice without duplicates.

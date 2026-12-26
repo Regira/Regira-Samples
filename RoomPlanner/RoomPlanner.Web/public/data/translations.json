@@ -508,5 +508,23 @@
     },
     "when": {
         "en": "When"
+    },
+    "advancedSearch": {
+        "en": "Advanced search"
+    },
+    "edit": {
+        "en": "Edit"
+    },
+    "filter": {
+        "en": "Filter"
+    },
+    "remove": {
+        "en": "Remove"
+    },
+    "searchIn": {
+        "en": "Search {title}"
+    },
+    "select": {
+        "en": "Select"
     }
 }

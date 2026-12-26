@@ -14,20 +14,19 @@ namespace HelpDesk.Api.Extensions;
 public static class ServiceCollectionExtensions
 {
     /*
-     * Entity budget (free tier = 5 simple + 2 complex, two independent buckets)
-     * | Entity           | Classification                              | Tally        |
-     * |------------------|---------------------------------------------|--------------|
-     * | SupportTeam      | simple                                      | 1/5 simple   |
-     * | Category         | simple                                      | 2/5 simple   |
-     * | Priority         | simple                                      | 3/5 simple   |
-     * | Status           | simple                                      | 4/5 simple   |
-     * | Person           | complex (customers + employees in one type) | 1/2 complex  |
-     * | Ticket           | complex (typed sort + includes)             | 2/2 complex  |
-     * | TicketCategory   | owned m2m join via e.Related()              | -            |
-     * | TicketComment    | owned child, written by the comment action  | -            |
-     * | Attachment       | shared base via WithAttachments             | -            |
-     * | TicketAttachment | simple (HasAttachments join)                | 5/5 simple   |
-     * => 5 simple / 2 complex: fits the free tier exactly.
+     * Entity registrations:
+     * | Entity           | Classification                              |
+     * |------------------|---------------------------------------------|
+     * | SupportTeam      | simple                                      |
+     * | Category         | simple                                      |
+     * | Priority         | simple                                      |
+     * | Status           | simple                                      |
+     * | Person           | complex (customers + employees in one type) |
+     * | Ticket           | complex (typed sort + includes)             |
+     * | TicketCategory   | owned m2m join via e.Related()              |
+     * | TicketComment    | owned child, written by the comment action  |
+     * | Attachment       | shared base via WithAttachments             |
+     * | TicketAttachment | simple (HasAttachments join)                |
      */
     public static IServiceCollection AddEntityServices(this IServiceCollection services, IConfiguration configuration)
     {

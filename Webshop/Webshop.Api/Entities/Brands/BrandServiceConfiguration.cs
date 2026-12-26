@@ -6,7 +6,7 @@ namespace Webshop.Api.Entities.Brands;
 
 public static class BrandServiceConfiguration
 {
-    // simple registration (1 simple slot)
+    // simple registration
     public static EntityServiceCollection<WebshopDbContext> AddBrands(this IEntityServiceCollection<WebshopDbContext> services)
         => services.For<Brand>(e =>
         {

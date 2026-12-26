@@ -388,5 +388,29 @@
     },
     "website": {
         "en": "Website"
+    },
+    "advancedSearch": {
+        "en": "Advanced search"
+    },
+    "clear": {
+        "en": "Clear"
+    },
+    "edit": {
+        "en": "Edit"
+    },
+    "filter": {
+        "en": "Filter"
+    },
+    "menu": {
+        "en": "Menu"
+    },
+    "remove": {
+        "en": "Remove"
+    },
+    "searchIn": {
+        "en": "Search {title}"
+    },
+    "select": {
+        "en": "Select"
     }
 }

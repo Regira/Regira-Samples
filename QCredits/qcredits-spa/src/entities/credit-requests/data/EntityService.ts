@@ -10,12 +10,6 @@ export class EntityService extends EntityServiceBase<Entity> {
         super(axios, config)
     }
 
-    // removed rows are dropped so the server deletes them by omission (null = untouched, [] = delete all)
-    protected override prepareItem(item: Entity): Entity {
-        item.items = item.items?.filter((x) => !x._deleted)
-        return super.prepareItem(item)
-    }
-
     // idempotent: runs inside computeds
     override toEntity(item: object): Entity {
         const e = item instanceof Entity ? item : Object.assign(this.createInstance(Entity as new () => Entity), item || {})

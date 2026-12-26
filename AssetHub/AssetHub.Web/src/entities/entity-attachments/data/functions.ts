@@ -5,7 +5,8 @@ import { useAxios } from "@regira/modules/vue/http"
 import Entity from "./Entity"
 import Attachment from "../attachments/Entity"
 
-// Stage a picked/dropped file: keep the Blob in memory + an object URL for instant preview/download.
+// Stage a picked/dropped file: keep the Blob in memory + an object URL for instant preview/download (revoked when the
+// rows are re-mapped without it, see useEntityAttachments).
 export function createEntity(file: Blob & { name?: string }): Entity {
     const item = new Entity()
     item.attachment = Object.assign(new Attachment(), { _file: file, fileName: file.name, contentType: file.type, length: file.size })
@@ -24,8 +25,7 @@ export function useEntityAttachments({
     // edits (rename, _deleted, reorder) persist without re-mapping. Re-map only when the host swaps in a new record.
     // The ARRAY ORDER is the wire contract (the server assigns SortOrder from position on every parent
     // save) — but the client mirrors the index into sortOrder after every change, because re-maps sort by
-    // it: a host prepareItem that assigns a fresh filtered array retriggers toItems, and stale values
-    // would visually revert a drag at the moment of save.
+    // it: when the host loads a record again (after a save, say), stale values would visually revert a drag.
     const renumber = (v: Array<Entity>) => v.forEach((x, i) => (x.sortOrder = i))
     const toItems = (v: Array<Entity>) => {
         const mapped = v.map((x) => Entity.create(x)).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
@@ -36,7 +36,12 @@ export function useEntityAttachments({
     watch(
         () => props.modelValue,
         (v) => {
-            if (v && v !== items.value) items.value = toItems(v)
+            if (v && v !== items.value) {
+                // an object URL holds its file in memory until revoked: release the staged previews the new rows no longer show
+                const kept = new Set(v.map((x) => x.uri))
+                for (const x of items.value) if (x.uri?.startsWith("blob:") && !kept.has(x.uri)) URL.revokeObjectURL(x.uri)
+                items.value = toItems(v)
+            }
         }
     )
     const sync = () => emit("update:modelValue", items.value)
@@ -57,6 +62,23 @@ export function useEntityAttachments({
     }
     async function triggerBrowse(opts: { multiple?: boolean; accept?: string } = {}) {
         handleBrowse(await browse(opts))
+    }
+
+    // Replace a row's file in place: the row keeps its id and position. A stored row (id > 0) keeps its staged file
+    // until the parent's save PUTs it to {api}/{id}/files/{linkId}; its name follows the new file (newFileName, applied
+    // by the owner's PUT) and stays editable until then. A Blob without a name keeps the row's current one.
+    function handleReplace(row: Entity, file: Blob & { name?: string }) {
+        if (props.readonly) return // defense-in-depth, like handleBrowse
+        if (row.uri?.startsWith("blob:")) URL.revokeObjectURL(row.uri) // the preview of a file replaced before it was saved
+        const fileName = file.name || (row.id > 0 ? row.newFileName || row.fileName : row.fileName)
+        Object.assign((row.attachment ??= new Attachment()), { _file: file, fileName, contentType: file.type, length: file.size })
+        if (row.id > 0) row.newFileName = fileName
+        row.uri = URL.createObjectURL(file)
+        sync()
+    }
+    async function triggerReplace(row: Entity, opts: { accept?: string } = {}) {
+        const [file] = await browse({ ...opts, multiple: false })
+        if (file) handleReplace(row, file)
     }
 
     // Drag-to-reorder — native HTML5 drag & drop, no dependency. The handle records the source index on
@@ -90,7 +112,7 @@ export function useEntityAttachments({
         sync()
     }
 
-    return { items, sync, triggerBrowse, handleBrowse, handleDragStart, handleDragEnd, handleDrop }
+    return { items, sync, triggerBrowse, handleBrowse, triggerReplace, handleReplace, handleDragStart, handleDragEnd, handleDrop }
 }
 
 // Insert needs the parent's id before it can POST files → save the record first, then upload.
@@ -108,7 +130,7 @@ export async function insertWithAttachments<T extends { id: number; attachments?
         if (saved == null) return undefined // insert failed — nothing to attach files to
         saved.attachments = attachments
         await saveAll(api, saved)
-        attachments.forEach((x) => delete x.attachment?._file) // free the blobs
+        attachments.forEach((x) => delete x.attachment?._file) // uploaded: drop the staged file (its preview URL goes on the next re-map)
         // the file upload carries no order — the follow-up parent update sends the array in display order
         // and the server assigns SortOrder from position (saveAll assigned the ids, so the Related() sync
         // updates instead of re-inserting). It only conveys order, so it must never invalidate the
@@ -129,19 +151,23 @@ export async function updateWithAttachments<T extends { id: number; attachments?
     update: () => Promise<T | undefined>
 ): Promise<T | undefined> {
     await saveAll(api, item)
-    item.attachments?.forEach((x) => delete x.attachment?._file) // free the blobs, like insert
+    item.attachments?.forEach((x) => delete x.attachment?._file) // uploaded: drop the staged file, like insert
     return await update()
 }
 async function saveAll(api: string, item: { id: number; attachments?: Array<Entity> }) {
     const pending = (item.attachments ?? []).filter((x) => x.attachment?._file != null && !x._deleted)
     await enqueue(
         pending.map((x) => async () => {
-            // re-wrap under the edited name so the uploaded file carries it
-            if (x.fileName && x.fileName !== x.attachment!._file!.name)
-                x.attachment!._file = await fileToBlob(x.attachment!._file as File, x.fileName)
+            // re-wrap under the edited name so the uploaded file carries it (a stored row edits newFileName)
+            const name = x.id > 0 ? x.newFileName || x.fileName : x.fileName
+            if (name && name !== x.attachment!._file!.name) x.attachment!._file = await fileToBlob(x.attachment!._file as File, name)
+            // a stored row replaces its file (PUT on the link id); a new one is added — field name "file"; baseURL-relative
             const {
                 data: { item: saved },
-            } = await useAxios().upload(`${api}/${item.id}/files`, [x.attachment!._file!]) // field name "file"; baseURL-relative
+            } =
+                x.id > 0
+                    ? await useAxios().upload(`${api}/${item.id}/files/${x.id}`, [x.attachment!._file!], { method: "PUT" })
+                    : await useAxios().upload(`${api}/${item.id}/files`, [x.attachment!._file!])
             Object.assign(x, { id: saved.id, objectId: saved.objectId, attachmentId: saved.attachmentId })
         })
     )

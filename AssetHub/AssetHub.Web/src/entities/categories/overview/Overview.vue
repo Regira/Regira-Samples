@@ -1,5 +1,6 @@
 <template>
     <section class="overview">
+        <h1 class="my-4">{{ $t(config.overviewTitle || "") }}</h1>
         <div class="row justify-content-between gx-0 gx-sm-1">
             <div class="col col-lg-auto order-1">
                 <!-- Filter -->
@@ -28,14 +29,15 @@
             <div class="col-12 col-lg order-3 order-lg-2">
                 <Feedback v-bind="{ feedback }" :hideCloseButton="true" />
             </div>
-            <div v-if="canWrite(config.key)" class="col-auto order-2 order-lg-3 ps-2">
+            <div v-if="canWrite" class="col-auto order-2 order-lg-3 ps-2">
                 <template v-if="config.isComplex">
-                    <RouterLink :to="{ name: config.key + 'Details', params: { id: 'new' } }" class="btn btn-info">
+                    <RouterLink :to="{ name: config.key + 'Details', params: { id: 'new' } }" class="btn btn-info" :aria-label="$t('new')">
                         <Icon name="new" /><span class="d-none d-sm-inline ms-1">{{ $t("new") }}</span>
                     </RouterLink>
                 </template>
                 <template v-else>
-                    <FormModalButton class="btn btn-info" @save="searchHandler(false)">
+                    <!-- @remove too: a row created and then deleted in the same modal leaves the list as well -->
+                    <FormModalButton class="btn btn-info" :aria-label="$t('new')" @save="searchHandler(false)" @remove="searchHandler(false)">
                         <Icon name="new" /><span class="d-none d-sm-inline ms-1">{{ $t("new") }}</span>
                     </FormModalButton>
                 </template>
@@ -64,9 +66,9 @@
         <LoadingContainer :is-loading="isLoading">
             <component
                 :is="List"
-                :readonly="!canWrite(config.key)"
                 v-if="items && items.length > 0"
                 v-model="items"
+                :readonly="!canWrite"
                 @request-save="handleRequestSave"
                 @request-remove="handleRequestRemove"
                 @save="handleSave"
@@ -99,11 +101,11 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue"
 import { useSearchView, useRouteOverview, type OverviewEmits } from "@regira/modules/vue/entities"
 import { Icon, Paging, LoadingContainer, Feedback, ResultSummary } from "@regira/modules/vue/ui"
 import { Debug } from "@regira/modules/vue/debug"
-import { onAuthenticated } from "@regira/modules/vue/auth"
-import { useAccess } from "@/infrastructure/access"
+import { onAuthenticated, useAuth, useGlobalAuth } from "@regira/modules/vue/auth"
 import config from "../config/config"
 import Entity from "../data/Entity"
 import useEntityStore from "../data/store"
@@ -116,8 +118,10 @@ import FormModalButton from "../details/FormModalButton.vue"
 interface Emits extends /* @vue-ignore */ OverviewEmits<Entity> {}
 defineEmits<Emits>()
 
-const { canWrite } = useAccess()
 const { service } = useEntityStore()
+// config.canWrite gates New, Edit and Delete for the signed-in user (absent = everyone may): while it answers false,
+// no "New" button and read-only rows. It hides buttons only — the API still decides every write.
+const canWrite = computed(() => config.canWrite?.() ?? true)
 
 const { searchObject, pagingInfo, items, itemsCount, isLoading, feedback, applySave, applyRemove, handleSave, handleRemove, searchHandler } =
     useSearchView<Entity, SearchObject>({
@@ -132,10 +136,14 @@ const { updateOverviewRoute } = useRouteOverview({
     defaultPageSize: config.defaultPageSize,
 })
 
-// re-search whenever a token arrives — sign-in, refresh, or one restored from storage on a hard reload.
-// immediate: false — useRouteOverview already fetches on mount, and firing in setup would race it with an
-// unpopulated search object. No-auth app: delete this line AND its import above (scaffold.mjs --no-auth strips both; see entities.setup.md#running-without-authentication)
-onAuthenticated(() => searchHandler(false), { immediate: false })
+// re-search whenever a token arrives — sign-in, refresh, or one restored from storage on a hard reload. A sign-in as another
+// account clears the rows first, so a search refused for it never leaves the previous account's rows on screen; the stored token
+// a hard reload validates is the one the mount fetch sent, so its account's rows stay. immediate: false —
+// useRouteOverview already fetches on mount, and firing in setup would race it with an unpopulated search object.
+// No-auth app: delete these lines AND their import above (scaffold.mjs --no-auth strips them all; see entities.setup.md#running-without-authentication)
+let shownFor = useGlobalAuth()?.authData?.userId // the account whose rows are on screen, for onAuthenticated below
+const shownToken = useAuth()?.tokenManager?.token // the stored token the mount fetch sends before onAuthenticated validates it
+onAuthenticated(() => { const userId = useGlobalAuth()?.authData?.userId; if (useGlobalAuth()?.authData?.token === shownToken) shownFor = userId; if (userId !== shownFor) { shownFor = userId; items.value = undefined; itemsCount.value = undefined } searchHandler(false) }, { immediate: false })
 
 async function handleRequestSave(item: Entity) {
     const result = await applySave(item)
@@ -144,8 +152,8 @@ async function handleRequestSave(item: Entity) {
     }
 }
 async function handleRequestRemove(item: Entity) {
-    // Guard on the result, exactly like save: a delete the server refused (409 while the row is still
-    // referenced) would otherwise show the failure AND remove the row until the next fetch.
+    // Guard on the result, exactly like save: a delete the server refused (a validator's 400, a 409 while
+    // the row is still referenced) would otherwise show the failure AND remove the row until the next fetch.
     if (await applyRemove(item)) {
         handleRemove(item)
     }

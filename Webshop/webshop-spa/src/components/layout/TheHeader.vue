@@ -11,7 +11,7 @@ const closeMenu = () => (open.value = false)
     <nav class="navbar navbar-expand-sm" v-click-outside="closeMenu">
         <div class="container-fluid">
             <router-link class="navbar-brand fw-semibold" :to="{ name: 'adminHome' }"><i class="bi bi-speedometer2 me-2"></i>{{ $tm(adminTitle) }}</router-link>
-            <button class="navbar-toggler" type="button" @click.stop="open = !open"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" :aria-label="$t('menu')" :aria-expanded="open" @click.stop="open = !open"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" :class="{ show: open }">
                 <NavBar @select="closeMenu" />
                 <div class="d-flex ms-auto align-items-center gap-2">

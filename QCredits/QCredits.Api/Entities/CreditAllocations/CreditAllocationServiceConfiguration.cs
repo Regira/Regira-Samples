@@ -11,14 +11,7 @@ public static class CreditAllocationServiceConfiguration
     public static EntityServiceCollection<AppDbContext> AddCreditAllocations(this IEntityServiceCollection<AppDbContext> services)
         => services.For<CreditAllocation, int, CreditAllocationSearchObject>(e =>
         {
-            e.Filter((query, so) =>
-            {
-                if (so == null) return query;
-                if (so.EmployeeId?.Any() == true) query = query.Where(x => so.EmployeeId.Contains(x.EmployeeId));
-                if (so.DepartmentId?.Any() == true) query = query.Where(x => so.DepartmentId.Contains(x.Employee!.DepartmentId));
-                if (so.Year.HasValue) query = query.Where(x => x.Year == so.Year.Value);
-                return query;
-            });
+            e.AddFilter<CreditAllocationQueryBuilder>();
             e.SortBy(query => query.OrderByDescending(x => x.Year)
                 .ThenBy(x => x.Employee!.LastName).ThenBy(x => x.Employee!.FirstName));
             // the employee (and department) is shown on every list row
